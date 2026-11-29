@@ -57,7 +57,7 @@
     "@swc/helpers": "0.5.23",
     "@types/node": "26.4.1",
     "@typescript/typescript6": "^6.0.2",
-    "@vitest/coverage-v8": "4.1.11",
+    "@vitest/coverage-v8": "^5",
     "husky": "9.1.7",
     "lint-staged": "17.6.0",
     "nx": "24.1.0",
@@ -70,11 +70,11 @@
     "vite-plugin-dts": "5.1.2",
     "vite-plugin-static-copy": "^4.1.1",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "5.1.0"
+    "vitest": "^5"
   },
   "peerDependencies": {
     "@aws-sdk/core": "^3",
     "@smithy/core": "^3.24.0",
-    "vitest": "^3 || ^4"
+    "vitest": "^3 || ^4 || ^5"
   }
 }
