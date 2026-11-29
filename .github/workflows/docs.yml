@@ -17,19 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check-ci:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check CI result
-        run: |
-          if [ "${{ github.event.workflow_run.conclusion }}" != "success" ]; then
-            echo "CI workflow failed, skipping docs build"
-            exit 1
-          fi
-          echo "CI passed, proceeding with docs"
-
   build:
-    needs: [check-ci]
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
