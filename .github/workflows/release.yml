@@ -1,5 +1,9 @@
 name: Release
 on:
+  workflow_run:
+    workflows: ["CI"]
+    types:
+      - completed
   push:
     branches: [main]
 
@@ -10,7 +14,22 @@ permissions:
   id-token: write
 
 jobs:
+  check-ci:
+    if: github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CI workflow completed, checking result..."
+      - name: Check CI result
+        run: |
+          if [ "${{ github.event.workflow_run.conclusion }}" != "success" ]; then
+            echo "CI workflow failed, skipping release"
+            exit 1
+          fi
+          echo "CI passed, proceeding with release"
+
   release:
+    needs: [check-ci]
+    if: github.event_name == 'push' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     env:
       NX_CLOUD_ENABLED: "false"
