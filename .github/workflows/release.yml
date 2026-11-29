@@ -4,8 +4,6 @@ on:
     workflows: ["CI"]
     types:
       - completed
-  push:
-    branches: [main]
 
 permissions:
   contents: write
@@ -15,10 +13,8 @@ permissions:
 
 jobs:
   check-ci:
-    if: github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
     steps:
-      - run: echo "CI workflow completed, checking result..."
       - name: Check CI result
         run: |
           if [ "${{ github.event.workflow_run.conclusion }}" != "success" ]; then
@@ -29,7 +25,6 @@ jobs:
 
   release:
     needs: [check-ci]
-    if: github.event_name == 'push' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     env:
       NX_CLOUD_ENABLED: "false"
