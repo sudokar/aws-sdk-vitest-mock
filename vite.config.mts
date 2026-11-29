@@ -1,7 +1,7 @@
 // <reference types='vitest' />
-import { defineConfig, LibraryFormats } from "vite";
-import { nxViteTsPaths } from "@nx/vite/plugins/nx-tsconfig-paths.plugin";
-import { nxCopyAssetsPlugin } from "@nx/vite/plugins/nx-copy-assets.plugin";
+import { defineConfig } from "vite";
+import tsconfigPaths from "vite-tsconfig-paths";
+import { viteStaticCopy } from "vite-plugin-static-copy";
 import dts from "vite-plugin-dts";
 import { resolve } from "path";
 
@@ -9,8 +9,16 @@ export default defineConfig(() => ({
   root: import.meta.dirname,
   cacheDir: "./node_modules/.vite/aws-sdk-vitest-mock",
   plugins: [
-    nxViteTsPaths(),
-    nxCopyAssetsPlugin(["README.md"]),
+    tsconfigPaths(),
+    viteStaticCopy({
+      targets: [
+        {
+          src: "README.md",
+          dest: ".",
+        },
+      ],
+      flattenExtensions: true,
+    }),
     dts({
       entryRoot: "src",
       tsconfigPath: "./tsconfig.lib.json",
@@ -26,7 +34,7 @@ export default defineConfig(() => ({
         "vitest-setup": resolve(__dirname, "src/lib/vitest-setup.ts"),
       },
       name: "aws-sdk-vitest-mock",
-      formats: ["es", "cjs"] satisfies LibraryFormats[],
+      formats: ["es", "cjs"],
     },
     rolldownOptions: {
       external: [
