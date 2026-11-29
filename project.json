@@ -6,25 +6,8 @@
   "projectType": "library",
   "tags": [],
   "targets": {
-    "build": {
-      "executor": "@nx/vite:build",
-      "outputs": ["{options.outputPath}"],
-      "options": {
-        "outputPath": "dist",
-        "configFile": "vite.config.mts",
-        "skipTypeCheck": true
-      }
-    },
     "lint": {
       "executor": "nx-oxlint:lint"
-    },
-    "test": {
-      "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
-      "options": {
-        "passWithNoTests": false,
-        "reportsDirectory": "./coverage/aws-sdk-vitest-mock"
-      }
     },
     "docs": {
       "command": "typedoc",
