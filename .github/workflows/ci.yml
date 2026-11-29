@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        vitest: [3, 4]
+        vitest: [3, 4, 5]
     env:
       NX_CLOUD_ENABLED: "false"
     # NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
