@@ -15,15 +15,6 @@
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
     },
-    "@nx/vite:build": {
-      "cache": true,
-      "dependsOn": ["^build"],
-      "inputs": ["production", "^production"]
-    },
-    "@nx/vitest:test": {
-      "cache": true,
-      "inputs": ["default", "^production"]
-    },
     "lint": {
       "cache": true,
       "inputs": ["default"]
@@ -34,6 +25,14 @@
       "plugin": "nx-oxlint",
       "options": {
         "lintTargetName": "lint"
+      }
+    },
+    {
+      "plugin": "@nx/vite/plugin",
+      "options": {
+        "buildTargetName": "build",
+        "testTargetName": "test",
+        "ciTargetName": "test-ci"
       }
     },
     {
