@@ -21,11 +21,10 @@ concurrency:
 
 jobs:
   check-ci:
-    if: github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
     steps:
-      - run: echo "CI workflow completed, checking result..."
-      - name: Check CI result
+      - name: Check CI result (only for workflow_run)
+        if: github.event_name == 'workflow_run'
         run: |
           if [ "${{ github.event.workflow_run.conclusion }}" != "success" ]; then
             echo "CI workflow failed, skipping docs build"
