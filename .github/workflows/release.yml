@@ -45,11 +45,9 @@ jobs:
       - name: Publish to npm
         if: steps.release_check.outputs.release_required == 'true'
         run: |
-          # Stash uncommitted changes (np requires clean tree)
-          git stash push -m "staged changes" || true
+          # Discard uncommitted changes (np requires clean tree)
+          git checkout -- .
           bun run np
-          # Restore stashed changes
-          git stash pop || true
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
