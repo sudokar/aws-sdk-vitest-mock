@@ -9,13 +9,7 @@ await rm(distDir, { recursive: true, force: true });
 await mkdir(distDir, { recursive: true });
 
 // Build source files (ESM + CJS + types)
-const external = [
-  "vitest",
-  "node:fs",
-  "node:path",
-  "node:stream",
-  "@smithy/*",
-];
+const external = ["vitest", "node:fs", "node:path", "node:stream", "@smithy/*"];
 
 // Build index.ts (ESM + types)
 await Bun.build({

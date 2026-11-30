@@ -124,7 +124,7 @@ You cannot determine whether the workspace intended the v1.x implicit-`threads` 
 export default defineConfig({
   test: {
     sequence: {
-      hooks: 'parallel',
+      hooks: "parallel",
     },
   },
 });
@@ -177,7 +177,7 @@ export default defineConfig({
 // ❌ BEFORE (Vitest 1.x)
 export default defineConfig({
   test: {
-    watchExclude: ['node_modules', 'custom/path/**'],
+    watchExclude: ["node_modules", "custom/path/**"],
   },
 });
 
@@ -185,7 +185,7 @@ export default defineConfig({
 export default defineConfig({
   server: {
     watch: {
-      ignored: ['**/node_modules/**', 'custom/path/**'],
+      ignored: ["**/node_modules/**", "custom/path/**"],
     },
   },
 });
@@ -239,7 +239,7 @@ An existing `watchExclude` entry uses a pattern whose chokidar equivalent is amb
 
 ```typescript
 // ❌ BEFORE (Vitest 1.x)
-import { type Mock, vi } from 'vitest';
+import { type Mock, vi } from "vitest";
 
 const add = (x: number, y: number): number => x + y;
 
@@ -264,7 +264,7 @@ const mockAdd2: Mock<typeof add> = vi.fn();
 
 ```typescript
 // ❌ BEFORE (Vitest 1.x)
-const fn = vi.fn().mockResolvedValueOnce('result');
+const fn = vi.fn().mockResolvedValueOnce("result");
 await fn();
 const result = fn.mock.results[0]; // 'result' (auto-resolved)
 
@@ -312,7 +312,7 @@ const settled = fn.mock.settledResults[0]; // 'result'
 ```typescript
 // ❌ BEFORE (Vitest 2.x)
 test(
-  'validation works',
+  "validation works",
   () => {
     /* ... */
   },
@@ -320,7 +320,7 @@ test(
 );
 
 // ✅ AFTER (Vitest 3.0)
-test('validation works', { retry: 3 }, () => {
+test("validation works", { retry: 3 }, () => {
   /* ... */
 });
 ```
@@ -342,7 +342,7 @@ A numeric timeout value as the third argument is still accepted (`test('name', (
 export default defineConfig({
   test: {
     browser: {
-      name: 'chromium',
+      name: "chromium",
       providerOptions: {
         launch: { devtools: true },
       },
@@ -356,7 +356,7 @@ export default defineConfig({
     browser: {
       instances: [
         {
-          browser: 'chromium',
+          browser: "chromium",
           launch: { devtools: true },
         },
       ],
@@ -378,8 +378,8 @@ export default defineConfig({
 
 ```typescript
 // Behavior change illustration:
-const foo = { bar: () => 'Hello, world!' };
-vi.spyOn(foo, 'bar').mockImplementation(() => 'Hello, mock!');
+const foo = { bar: () => "Hello, world!" };
+vi.spyOn(foo, "bar").mockImplementation(() => "Hello, mock!");
 foo.bar(); // 'Hello, mock!'
 
 foo.bar.mockReset();
@@ -398,8 +398,8 @@ foo.bar(); // BEFORE: undefined  →  AFTER: 'Hello, world!'
 **What Changed**: Calling `vi.spyOn()` on an already-mocked method now returns the existing mock rather than creating a new one. After `vi.restoreAllMocks()`, the method is no longer a mock.
 
 ```typescript
-vi.spyOn(fooService, 'foo').mockImplementation(() => 'bar');
-vi.spyOn(fooService, 'foo').mockImplementation(() => 'bar');
+vi.spyOn(fooService, "foo").mockImplementation(() => "bar");
+vi.spyOn(fooService, "foo").mockImplementation(() => "bar");
 vi.restoreAllMocks();
 vi.isMockFunction(fooService.foo);
 // BEFORE: true (the second spy survived restore)
@@ -423,13 +423,13 @@ export default defineConfig({
   test: {
     fakeTimers: {
       toFake: [
-        'setTimeout',
-        'clearTimeout',
-        'setInterval',
-        'clearInterval',
-        'setImmediate',
-        'clearImmediate',
-        'Date',
+        "setTimeout",
+        "clearTimeout",
+        "setInterval",
+        "clearInterval",
+        "setImmediate",
+        "clearImmediate",
+        "Date",
       ],
     },
   },
@@ -449,15 +449,15 @@ export default defineConfig({
 
 ```typescript
 // Cause is checked asymmetrically:
-expect(new Error('hi', { cause: 'x' })).toEqual(new Error('hi')); // ✅ passes
-expect(new Error('hi')).toEqual(new Error('hi', { cause: 'x' })); // ❌ fails
+expect(new Error("hi", { cause: "x" })).toEqual(new Error("hi")); // ✅ passes
+expect(new Error("hi")).toEqual(new Error("hi", { cause: "x" })); // ❌ fails
 
 // Prototype is checked:
 expect(() => {
-  throw new TypeError('type error');
+  throw new TypeError("type error");
 })
-  .toThrowError(new Error('type error')) // ❌ fails (Error vs TypeError)
-  .toThrowError(new TypeError('type error')); // ✅ passes
+  .toThrowError(new Error("type error")) // ❌ fails (Error vs TypeError)
+  .toThrowError(new TypeError("type error")); // ✅ passes
 ```
 
 **Action Items**:
@@ -550,14 +550,14 @@ Migrating now (while still on v3) clears the v3.2 deprecation warning and is req
 ```typescript
 // ❌ DEPRECATED (Vitest 3.2+)
 // vitest.workspace.ts
-import { defineWorkspace } from 'vitest/config';
-export default defineWorkspace(['apps/*', 'libs/*']);
+import { defineWorkspace } from "vitest/config";
+export default defineWorkspace(["apps/*", "libs/*"]);
 
 // ✅ AFTER (inline in root vitest.config.ts)
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
-    projects: ['apps/*', 'libs/*'],
+    projects: ["apps/*", "libs/*"],
   },
 });
 ```

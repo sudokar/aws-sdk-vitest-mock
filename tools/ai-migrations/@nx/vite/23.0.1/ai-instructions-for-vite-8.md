@@ -32,8 +32,8 @@ The `nx migrate` codemod handles this automatically for `vite.config.{ts,js,mts,
 export default defineConfig({
   build: {
     rollupOptions: {
-      external: ['react'],
-      output: { manualChunks: { vendor: ['react', 'react-dom'] } },
+      external: ["react"],
+      output: { manualChunks: { vendor: ["react", "react-dom"] } },
     },
   },
 });
@@ -42,8 +42,8 @@ export default defineConfig({
 export default defineConfig({
   build: {
     rolldownOptions: {
-      external: ['react'],
-      output: { manualChunks: { vendor: ['react', 'react-dom'] } },
+      external: ["react"],
+      output: { manualChunks: { vendor: ["react", "react-dom"] } },
     },
   },
 });
@@ -61,20 +61,20 @@ export default defineConfig({
 
 ```typescript
 // ❌ BEFORE (Vite 7, plugin-react v4)
-import react from '@vitejs/plugin-react';
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [
     react({
       babel: {
-        plugins: ['babel-plugin-styled-components'],
+        plugins: ["babel-plugin-styled-components"],
       },
     }),
   ],
 });
 
 // ✅ AFTER (Vite 8, plugin-react v6)
-import react from '@vitejs/plugin-react';
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],

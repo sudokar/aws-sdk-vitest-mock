@@ -89,7 +89,7 @@ export default defineConfig({
   test: {
     coverage: {
       all: true,
-      extensions: ['.ts', '.tsx'],
+      extensions: [".ts", ".tsx"],
       ignoreEmptyLines: false,
       experimentalAstAwareRemapping: true,
     },
@@ -101,7 +101,7 @@ export default defineConfig({
   test: {
     coverage: {
       // Explicitly define files to include in coverage
-      include: ['src/**/*.{ts,tsx}'],
+      include: ["src/**/*.{ts,tsx}"],
       // Remove: all, extensions, ignoreEmptyLines, experimentalAstAwareRemapping
     },
   },
@@ -132,14 +132,14 @@ export default defineConfig({
     singleFork: true,
     poolOptions: {
       forks: {
-        execArgv: ['--expose-gc'],
+        execArgv: ["--expose-gc"],
         isolate: false,
       },
       threads: {
         useAtomics: true,
       },
       vmThreads: {
-        memoryLimit: '512MB',
+        memoryLimit: "512MB",
       },
     },
   },
@@ -150,8 +150,8 @@ export default defineConfig({
   test: {
     maxWorkers: 1, // singleFork: true => maxWorkers: 1, isolate: false
     isolate: false,
-    execArgv: ['--expose-gc'], // moved from poolOptions.forks
-    vmMemoryLimit: '512MB', // moved from poolOptions.vmThreads.memoryLimit
+    execArgv: ["--expose-gc"], // moved from poolOptions.forks
+    vmMemoryLimit: "512MB", // moved from poolOptions.vmThreads.memoryLimit
     // Remove: poolOptions, threads.useAtomics, minWorkers (also removed in v4)
   },
 });
@@ -183,14 +183,14 @@ Both `maxThreads` and `maxForks` are set with different numbers AND the project 
 // ❌ BEFORE (Vitest 3.x)
 export default defineConfig({
   test: {
-    workspace: ['apps/*', 'libs/*'],
+    workspace: ["apps/*", "libs/*"],
   },
 });
 
 // ✅ AFTER (Vitest 4.0)
 export default defineConfig({
   test: {
-    projects: ['apps/*', 'libs/*'],
+    projects: ["apps/*", "libs/*"],
   },
 });
 ```
@@ -206,7 +206,7 @@ When you inline a workspace file yourself, also apply these two checks (the pre-
 - [ ] **Config-less packages**: a root config with `test.projects` breaks `vitest` invocations from package directories that have no `vite.config.*`/`vitest.config.*` of their own (common for packages with a package.json `"test": "vitest run"` script). Vitest 4 finds the root config by walking up from the package directory, but resolves the `test.projects` globs relative to the package directory, so it errors with "No projects were found". For each such package, create a minimal local config so vitest stops at it and `@nx/vitest` infers the test target:
 
   ```typescript
-  import { defineConfig } from 'vitest/config';
+  import { defineConfig } from "vitest/config";
 
   export default defineConfig({
     test: {},
@@ -237,17 +237,17 @@ export default defineConfig({
   test: {
     browser: {
       enabled: true,
-      provider: 'playwright', // string
-      testerScripts: ['./setup.js'], // array of scripts
+      provider: "playwright", // string
+      testerScripts: ["./setup.js"], // array of scripts
     },
   },
 });
-import { page } from '@vitest/browser/context';
-import { getElementError } from '@vitest/browser/utils';
+import { page } from "@vitest/browser/context";
+import { getElementError } from "@vitest/browser/utils";
 
 // ✅ AFTER (Vitest 4.0)
-import { defineConfig } from 'vitest/config';
-import { playwright } from '@vitest/browser-playwright';
+import { defineConfig } from "vitest/config";
+import { playwright } from "@vitest/browser-playwright";
 
 export default defineConfig({
   test: {
@@ -256,12 +256,12 @@ export default defineConfig({
       provider: playwright({
         launchOptions: { slowMo: 100 },
       }),
-      instances: [{ browser: 'chromium' }],
-      testerHtmlPath: './test-setup.html', // single HTML path replaces script array
+      instances: [{ browser: "chromium" }],
+      testerHtmlPath: "./test-setup.html", // single HTML path replaces script array
     },
   },
 });
-import { page, utils } from 'vitest/browser';
+import { page, utils } from "vitest/browser";
 const { getElementError } = utils;
 ```
 
@@ -288,8 +288,8 @@ The previous `browser.provider` string is dynamic (variable reference, ternary, 
 export default defineConfig({
   test: {
     deps: {
-      external: ['some-package'],
-      inline: ['inline-package'],
+      external: ["some-package"],
+      inline: ["inline-package"],
       fallbackCJS: true,
     },
   },
@@ -300,8 +300,8 @@ export default defineConfig({
   test: {
     server: {
       deps: {
-        external: ['some-package'],
-        inline: ['inline-package'],
+        external: ["some-package"],
+        inline: ["inline-package"],
         fallbackCJS: true,
       },
     },
@@ -324,16 +324,16 @@ export default defineConfig({
 
 ```typescript
 // To restore Vitest 3.x default exclusion behavior:
-import { configDefaults, defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
     exclude: [
       ...configDefaults.exclude,
-      '**/dist/**',
-      '**/cypress/**',
-      '**/.{idea,git,cache,output,temp}/**',
-      '**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*',
+      "**/dist/**",
+      "**/cypress/**",
+      "**/.{idea,git,cache,output,temp}/**",
+      "**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*",
     ],
   },
 });
@@ -353,20 +353,20 @@ export default defineConfig({
 ```typescript
 // ❌ BEFORE (Vitest 3.x)
 export default {
-  name: 'my-env',
+  name: "my-env",
   setup() {
     /* ... */
   },
-  transformMode: 'ssr',
+  transformMode: "ssr",
 };
 
 // ✅ AFTER (Vitest 4.0)
 export default {
-  name: 'my-env',
+  name: "my-env",
   setup() {
     /* ... */
   },
-  viteEnvironment: 'custom-env',
+  viteEnvironment: "custom-env",
 };
 ```
 
@@ -390,15 +390,15 @@ The custom environment's `transformMode` value is something other than `'ssr'` o
 ```typescript
 // ❌ BEFORE (Vitest 3.x)
 const mockFn = vi.fn();
-expect(mockFn.getMockName()).toBe('spy'); // Old default
+expect(mockFn.getMockName()).toBe("spy"); // Old default
 
 // ✅ AFTER (Vitest 4.0)
 const mockFn = vi.fn();
-expect(mockFn.getMockName()).toBe('vi.fn()'); // New default
+expect(mockFn.getMockName()).toBe("vi.fn()"); // New default
 
 // If you need custom names, set them explicitly
-const namedMock = vi.fn().mockName('myCustomName');
-expect(namedMock.getMockName()).toBe('myCustomName');
+const namedMock = vi.fn().mockName("myCustomName");
+expect(namedMock.getMockName()).toBe("myCustomName");
 ```
 
 **Action Items**:
@@ -467,15 +467,15 @@ const MockConstructor = vi.fn(MockClass);
 
 ```typescript
 // ❌ BEFORE (Vitest 3.x)
-vi.mock('./module', () => ({ fn: vi.fn() }));
+vi.mock("./module", () => ({ fn: vi.fn() }));
 vi.restoreAllMocks(); // Would restore automocks
 
 // ✅ AFTER (Vitest 4.0)
-vi.mock('./module', () => ({ fn: vi.fn() }));
+vi.mock("./module", () => ({ fn: vi.fn() }));
 vi.restoreAllMocks(); // Only restores manual spies, NOT automocks
 
 // To reset automocks, use:
-vi.unmock('./module');
+vi.unmock("./module");
 // or
 vi.resetModules();
 ```
@@ -495,12 +495,12 @@ vi.resetModules();
 ```typescript
 // ❌ BEFORE (Vitest 3.x)
 const mock = vi.fn();
-const spy = vi.spyOn({ method: mock }, 'method');
+const spy = vi.spyOn({ method: mock }, "method");
 // spy !== mock (created new spy)
 
 // ✅ AFTER (Vitest 4.0)
 const mock = vi.fn();
-const spy = vi.spyOn({ method: mock }, 'method');
+const spy = vi.spyOn({ method: mock }, "method");
 // spy === mock (returns same instance)
 ```
 
@@ -518,30 +518,30 @@ const spy = vi.spyOn({ method: mock }, 'method');
 
 ```typescript
 // ❌ BEFORE (Vitest 3.x)
-vi.mock('./utils', () => ({
+vi.mock("./utils", () => ({
   get value() {
     return 42;
   }, // getter executed
 }));
 
-import { value } from './utils';
+import { value } from "./utils";
 console.log(value); // executes getter, prints 42
 
 // ✅ AFTER (Vitest 4.0)
-vi.mock('./utils', () => ({
+vi.mock("./utils", () => ({
   get value() {
     return 42;
   },
 }));
 
-import { value } from './utils';
+import { value } from "./utils";
 console.log(value); // getter NOT executed; prints undefined
 
 // To spy on the getter explicitly:
-vi.spyOn(utilsModule, 'value', 'get').mockReturnValue(42);
+vi.spyOn(utilsModule, "value", "get").mockReturnValue(42);
 
 // Or define as a plain property (not a getter):
-vi.mock('./utils', () => ({ value: 42 }));
+vi.mock("./utils", () => ({ value: 42 }));
 ```
 
 Additional behavior changes for automocked instance methods:
@@ -578,20 +578,20 @@ expect(b.method()).toBe(100);
 
 ```typescript
 // ✅ AFTER (Vitest 4.0)
-const asyncMock = vi.fn(async () => 'result');
+const asyncMock = vi.fn(async () => "result");
 const promise = asyncMock();
 
 // settledResults is immediately populated with 'incomplete' status
 expect(asyncMock.mock.settledResults[0]).toEqual({
-  type: 'incomplete',
+  type: "incomplete",
   value: undefined,
 });
 
 // After promise resolves
 await promise;
 expect(asyncMock.mock.settledResults[0]).toEqual({
-  type: 'fulfilled',
-  value: 'result',
+  type: "fulfilled",
+  value: "result",
 });
 ```
 
@@ -658,19 +658,19 @@ A reporter callback receives or emits data whose v4 equivalent you can't determi
 // ❌ BEFORE (Vitest 3.x)
 export default defineConfig({
   test: {
-    reporters: ['basic'],
+    reporters: ["basic"],
   },
 });
 
 // ✅ AFTER (Vitest 4.0)
 export default defineConfig({
   test: {
-    reporters: [['default', { summary: false }]], // Equivalent to 'basic'
+    reporters: [["default", { summary: false }]], // Equivalent to 'basic'
   },
 });
 
 // For verbose (tree output)
-reporters: ['tree']; // Use 'tree' for hierarchical output
+reporters: ["tree"]; // Use 'tree' for hierarchical output
 ```
 
 **Action Items**:
@@ -726,10 +726,10 @@ export default defineConfig({
 
 ```typescript
 // ❌ BEFORE (Vitest 3.x)
-const { toMatchSnapshot } = require('jest-snapshot');
+const { toMatchSnapshot } = require("jest-snapshot");
 
 // ✅ AFTER (Vitest 4.0)
-import { Snapshots } from 'vitest';
+import { Snapshots } from "vitest";
 const { toMatchSnapshot } = Snapshots;
 
 expect.extend({
@@ -776,7 +776,7 @@ VITEST_MODULE_DIRECTORIES=/custom/path
 
 ```typescript
 // ❌ BEFORE (Vitest 3.x)
-import { execute } from 'vitest/execute';
+import { execute } from "vitest/execute";
 // Access to __vitest_executor
 
 // ✅ AFTER (Vitest 4.0)

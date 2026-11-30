@@ -35,7 +35,7 @@ const isMatcherResult = (value: unknown): value is MatcherResult =>
 const toMatcherResult = (value: unknown): MatcherResult => {
   if (!isMatcherResult(value)) {
     throw new TypeError(
-      "Received matcher result does not match the expected shape."
+      "Received matcher result does not match the expected shape.",
     );
   }
 
@@ -55,11 +55,11 @@ test("toHaveReceivedCommand", async () => {
 
   expect(ddbMock).toHaveReceivedCommand(GetCommand);
   const result = toMatcherResult(
-    matchers.toHaveReceivedCommand(ddbMock, GetCommand)
+    matchers.toHaveReceivedCommand(ddbMock, GetCommand),
   );
   expect(result.pass).toBe(true);
   expect(result.message()).toBe(
-    "Expected AWS SDK mock not to have received command \u001B[31mGetCommand\u001B[39m"
+    "Expected AWS SDK mock not to have received command \u001B[31mGetCommand\u001B[39m",
   );
 });
 
@@ -71,11 +71,11 @@ test("toHaveReceivedCommandTimes", async () => {
   await client.send(new GetCommand({ TableName: "test", Key: { id: "2" } }));
   expect(ddbMock).toHaveReceivedCommandTimes(GetCommand, 2);
   const result = toMatcherResult(
-    matchers.toHaveReceivedCommandTimes(ddbMock, GetCommand, 2)
+    matchers.toHaveReceivedCommandTimes(ddbMock, GetCommand, 2),
   );
   expect(result.pass).toBe(true);
   expect(result.message()).toBe(
-    "Expected AWS SDK mock not to have received command GetCommand 2 times"
+    "Expected AWS SDK mock not to have received command GetCommand 2 times",
   );
 });
 
@@ -96,8 +96,8 @@ test("toHaveReceivedCommandWith", async () => {
       {
         TableName: "test",
         Key: { id: "1" },
-      }
-    )
+      },
+    ),
   );
   expect(result.pass).toBe(true);
   expect(result.message()).toBe(
@@ -107,7 +107,7 @@ test("toHaveReceivedCommandWith", async () => {
   "Key": {
     "id": "1"
   }
-}\u001B[39m`
+}\u001B[39m`,
   );
 });
 
@@ -130,8 +130,8 @@ test("toHaveReceivedNthCommandWith", async () => {
       {
         TableName: "test",
         Key: { id: "2" },
-      }
-    )
+      },
+    ),
   );
   expect(result.pass).toBe(true);
   expect(result.message()).toBe(
@@ -141,18 +141,18 @@ test("toHaveReceivedNthCommandWith", async () => {
   "Key": {
     "id": "2"
   }
-}\u001B[39m`
+}\u001B[39m`,
   );
 });
 
 test("toHaveReceivedCommand returns expected message when command not received", () => {
   ddbMock.on(GetCommand).resolves({});
   const result = toMatcherResult(
-    matchers.toHaveReceivedCommand(ddbMock, GetCommand)
+    matchers.toHaveReceivedCommand(ddbMock, GetCommand),
   );
   expect(result.pass).toBe(false);
   expect(result.message()).toBe(
-    "Expected AWS SDK mock to have received command \u001B[31mGetCommand\u001B[39m, but \u001B[90mno commands were received\u001B[39m"
+    "Expected AWS SDK mock to have received command \u001B[31mGetCommand\u001B[39m, but \u001B[90mno commands were received\u001B[39m",
   );
 });
 
@@ -162,11 +162,11 @@ test("toHaveReceivedCommandTimes returns expected message when call count differ
   const client = DynamoDBDocumentClient.from(ddbClient);
   await client.send(new GetCommand({ TableName: "test", Key: { id: "1" } }));
   const result = toMatcherResult(
-    matchers.toHaveReceivedCommandTimes(ddbMock, GetCommand, 2)
+    matchers.toHaveReceivedCommandTimes(ddbMock, GetCommand, 2),
   );
   expect(result.pass).toBe(false);
   expect(result.message()).toBe(
-    "Expected AWS SDK mock to have received command GetCommand 2 times, but received 1 times"
+    "Expected AWS SDK mock to have received command GetCommand 2 times, but received 1 times",
   );
 });
 
@@ -183,8 +183,8 @@ test("toHaveReceivedCommandWith returns expected message when input differs", as
       {
         TableName: "test",
         Key: { id: "2" },
-      }
-    )
+      },
+    ),
   );
   expect(result.pass).toBe(false);
   expect(result.message()).toBe(
@@ -202,7 +202,7 @@ test("toHaveReceivedCommandWith returns expected message when input differs", as
   "Key": {
     "id": "1"
   }
-}\u001B[39m`
+}\u001B[39m`,
   );
 });
 
@@ -221,8 +221,8 @@ test("toHaveReceivedNthCommandWith returns expected message when nth input diffe
       {
         TableName: "test",
         Key: { id: "3" },
-      }
-    )
+      },
+    ),
   );
   expect(result.pass).toBe(false);
   expect(result.message()).toBe(
@@ -240,7 +240,7 @@ test("toHaveReceivedNthCommandWith returns expected message when nth input diffe
   "Key": {
     "id": "2"
   }
-}\u001B[39m`
+}\u001B[39m`,
   );
 });
 
@@ -258,12 +258,12 @@ test("toHaveReceivedNthCommandWith returns expected message when nth command mis
       {
         TableName: "test",
         Key: { id: "2" },
-      }
-    )
+      },
+    ),
   );
   expect(result.pass).toBe(false);
   expect(result.message()).toBe(
-    "Expected AWS SDK mock to have received at least \u001B[35m2\u001B[39m call(s), but \u001B[90monly received 1 call(s)\u001B[39m"
+    "Expected AWS SDK mock to have received at least \u001B[35m2\u001B[39m call(s), but \u001B[90monly received 1 call(s)\u001B[39m",
   );
 });
 
@@ -273,13 +273,13 @@ test("toHaveReceivedNoOtherCommands should pass when no other commands received"
 
   mock.on(GetItemCommand).resolves({ Item: { id: { S: "1" } } });
   await client.send(
-    new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } })
+    new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } }),
   );
 
   const result = matchers.toHaveReceivedNoOtherCommands.call(
     { equals: vi.fn() },
     mock,
-    [GetItemCommand]
+    [GetItemCommand],
   );
 
   expect(result.pass).toBe(true);
@@ -294,21 +294,21 @@ test("toHaveReceivedNoOtherCommands should fail when unexpected commands receive
   mock.on(PutItemCommand).resolves({});
 
   await client.send(
-    new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } })
+    new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } }),
   );
   await client.send(
-    new PutItemCommand({ TableName: "test", Item: { id: { S: "2" } } })
+    new PutItemCommand({ TableName: "test", Item: { id: { S: "2" } } }),
   );
 
   const result = matchers.toHaveReceivedNoOtherCommands.call(
     { equals: vi.fn() },
     mock,
-    [GetItemCommand]
+    [GetItemCommand],
   );
 
   expect(result.pass).toBe(false);
   expect(result.message()).toBe(
-    "Expected AWS SDK mock to have received \u001B[90mno other commands\u001B[39m, but received: \u001B[31mPutItemCommand\u001B[39m"
+    "Expected AWS SDK mock to have received \u001B[90mno other commands\u001B[39m, but received: \u001B[31mPutItemCommand\u001B[39m",
   );
   mock.restore();
 });
@@ -334,7 +334,7 @@ test("toHaveReceivedNoOtherCommands should pass with empty expected commands", (
   const result = matchers.toHaveReceivedNoOtherCommands.call(
     { equals: vi.fn() },
     mock,
-    []
+    [],
   );
 
   expect(result.pass).toBe(true);

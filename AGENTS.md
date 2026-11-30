@@ -99,7 +99,7 @@ Example:
 
 ```typescript
 export function mockClient<TClient extends object>(
-  clientCtor: new (config?: unknown) => TClient,
+  clientCtor: new (config?: unknown) => TClient
 ): AwsClientStub<TClient>;
 ```
 
