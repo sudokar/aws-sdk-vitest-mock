@@ -32,15 +32,28 @@ jobs:
           set -eo pipefail
           bun run release --dry-run > release-output.log 2>&1 || true
           cat release-output.log
-          if grep -q "No changes" release-output.log 2>/dev/null; then
+          if grep -q "No changes" release-output.log 2>/dev/null || grep -q "Aborted" release-output.log 2>/dev/null; then
             echo "release_required=false" >> "$GITHUB_OUTPUT"
           else
             echo "release_required=true" >> "$GITHUB_OUTPUT"
           fi
-      - run: bun run release --no-publish --no-test --no-ci
+      - name: Release
+        id: release
         if: steps.release_check.outputs.release_required == 'true'
+        run: |
+          bun run release --no-publish --no-test --no-ci --no-git-add --no-git-commit --no-git-tags --no-push-tags
+          # Extract version from package.json
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+      - name: Create git tag and commit
+        if: steps.release_check.outputs.release_required == 'true'
+        run: |
+          git add package.json bun.lock
+          git commit -m "chore(release): ${{ steps.release.outputs.version }}" || echo "No changes to commit"
+          git tag "v${{ steps.release.outputs.version }}"
+          git push origin main --tags
       - run: bun run build
       - name: Publish to npm
         if: steps.release_check.outputs.release_required == 'true'
