@@ -87,7 +87,7 @@ class DocumentService {
 
   async getDocument(bucket: string, key: string) {
     const result = await this.s3Client.send(
-      new GetObjectCommand({ Bucket: bucket, Key: key })
+      new GetObjectCommand({ Bucket: bucket, Key: key }),
     );
     return result.Body;
   }
@@ -202,7 +202,7 @@ class FileUploadService {
 
   async uploadFile(bucket: string, key: string, data: string) {
     return await this.s3Client.send(
-      new PutObjectCommand({ Bucket: bucket, Key: key, Body: data })
+      new PutObjectCommand({ Bucket: bucket, Key: key, Body: data }),
     );
   }
 }
@@ -238,7 +238,7 @@ test("should handle multiple operations with same mock", async () => {
 
   // First operation
   await client.send(
-    new GetObjectCommand({ Bucket: "bucket", Key: "file1.txt" })
+    new GetObjectCommand({ Bucket: "bucket", Key: "file1.txt" }),
   );
   expect(s3Mock).toHaveReceivedCommandTimes(GetObjectCommand, 1);
 
@@ -248,7 +248,7 @@ test("should handle multiple operations with same mock", async () => {
 
   // Second operation - mock still works
   await client.send(
-    new GetObjectCommand({ Bucket: "bucket", Key: "file2.txt" })
+    new GetObjectCommand({ Bucket: "bucket", Key: "file2.txt" }),
   );
   expect(s3Mock).toHaveReceivedCommandTimes(GetObjectCommand, 1);
 
@@ -282,7 +282,7 @@ class UserService {
       new GetItemCommand({
         TableName: "Users",
         Key: marshall({ id: userId }),
-      })
+      }),
     );
 
     return result.Item ? unmarshall(result.Item) : null;
@@ -293,7 +293,7 @@ class UserService {
       new PutItemCommand({
         TableName: "Users",
         Item: marshall(user),
-      })
+      }),
     );
   }
 }
@@ -577,7 +577,7 @@ s3Mock
 // [aws-sdk-vitest-mock](Debug) Found 1 mock(s) for GetObjectCommand
 // [aws-sdk-vitest-mock](Debug) Using mock at index 0 for GetObjectCommand
 await client.send(
-  new GetObjectCommand({ Bucket: "test-bucket", Key: "file.txt" })
+  new GetObjectCommand({ Bucket: "test-bucket", Key: "file.txt" }),
 );
 
 // Lifecycle logs:
@@ -690,7 +690,7 @@ test("should call DynamoDB", async () => {
     new GetItemCommand({
       TableName: "users",
       Key: { id: { S: "123" } },
-    })
+    }),
   );
 
   // Assert the command was called

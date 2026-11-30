@@ -305,7 +305,7 @@ git commit --no-verify -m "your message"
 ```typescript
 // ✅ Good
 function processCommand<TInput extends object>(
-  input: TInput
+  input: TInput,
 ): Promise<CommandOutput> {
   // Implementation
 }
@@ -391,7 +391,7 @@ describe("Feature Name", () => {
       new GetObjectCommand({
         Bucket: "b",
         Key: "k",
-      })
+      }),
     );
 
     // Assert
