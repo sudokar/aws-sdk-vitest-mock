@@ -49,7 +49,3 @@ Thumbs.db
 vitest.config.*.timestamp*
 
 .nx/migrate-runs
-
-
-# APM dependencies
-apm_modules/
