@@ -21,6 +21,8 @@ await Bun.build({
   dts: true,
   external,
   allowUnresolved: [join(srcDir, "**/*.ts")],
+  minify: true,
+  splitting: true,
 });
 
 // Build index.ts (CJS) — output as index.cjs
@@ -34,6 +36,7 @@ await Bun.build({
   allowUnresolved: [join(srcDir, "**/*.ts")],
   // Rename the CJS output to .cjs
   naming: { entry: "[dir]/[name].cjs" },
+  minify: true,
 });
 
 // Build matchers.ts as separate bundle (ESM + CJS) with hashed names
@@ -44,6 +47,8 @@ const matchersEsmResult = await Bun.build({
   format: "esm",
   external,
   allowUnresolved: [join(srcDir, "**/*.ts")],
+  minify: true,
+  splitting: true,
 });
 
 const matchersCjsResult = await Bun.build({
@@ -54,6 +59,7 @@ const matchersCjsResult = await Bun.build({
   external,
   allowUnresolved: [join(srcDir, "**/*.ts")],
   naming: { entry: "[dir]/[name].cjs" },
+  minify: true,
 });
 
 // Get the generated matchers files from dist (they're named matchers.js and matchers.cjs)
@@ -85,6 +91,8 @@ await Bun.build({
   dts: true,
   external,
   allowUnresolved: [join(srcDir, "**/*.ts")],
+  minify: true,
+  splitting: true,
 });
 
 // Build vitest-setup.ts (CJS) — output as vitest-setup.cjs
@@ -97,6 +105,7 @@ await Bun.build({
   external,
   allowUnresolved: [join(srcDir, "**/*.ts")],
   naming: { entry: "[dir]/[name].cjs" },
+  minify: true,
 });
 
 // Replace vitest-setup bundles with tiny re-export files that reference the hashed matchers bundles
