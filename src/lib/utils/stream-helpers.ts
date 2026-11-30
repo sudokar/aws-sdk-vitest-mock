@@ -63,7 +63,7 @@ const createWebStream = (data: StreamInput): ReadableStream<Uint8Array> => {
  * Creates an appropriate stream for the current environment
  */
 export const createStream = (
-  data: StreamInput | null | undefined,
+  data: StreamInput | null | undefined
 ): SdkStream<Readable> | SdkStream<ReadableStream | Blob> => {
   if (data === undefined || data === null) {
     throw new TypeError("data must be a string, Buffer, or Uint8Array");

@@ -52,16 +52,16 @@ describe("resolvesOnce / rejectsOnce", () => {
 
     const client = new S3Client({});
     const result1 = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
     const result2 = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
     const result3 = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
     const result4 = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
 
     expect(result1.Body).toBe("first");
@@ -81,10 +81,10 @@ describe("resolvesOnce / rejectsOnce", () => {
     const client = new S3Client({});
 
     await expect(
-      client.send(new GetObjectCommand({ Bucket: "test", Key: "test.txt" })),
+      client.send(new GetObjectCommand({ Bucket: "test", Key: "test.txt" }))
     ).rejects.toThrow("Temporary failure");
     const result = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
     expect(result.Body).toBe("success");
   });
@@ -100,10 +100,10 @@ describe("resolvesOnce / rejectsOnce", () => {
     const client = new S3Client({});
 
     await expect(
-      client.send(new GetObjectCommand({ Bucket: "test", Key: "test.txt" })),
+      client.send(new GetObjectCommand({ Bucket: "test", Key: "test.txt" }))
     ).rejects.toThrow("Temporary string failure");
     const result = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
     expect(result.Body).toBe("string-recovery");
   });
@@ -138,13 +138,13 @@ describe("resolvesOnce / rejectsOnce", () => {
 
     const client = new S3Client({});
     const first = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
     const second = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
     const third = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
 
     expect(first.Body).toBe("once-1");
@@ -173,10 +173,10 @@ describe("resolvesOnce / rejectsOnce", () => {
 
     const client = new S3Client({});
     const result1 = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
     const result2 = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
     );
 
     expect(result1.Body).toBe("call-1");
@@ -205,7 +205,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     expect(result.Body).toBeDefined();
@@ -219,7 +219,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     expect(result.Body).toBeDefined();
@@ -235,14 +235,14 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     const result2 = await s3Client.send(
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     expect(result1.Body).toBeDefined();
@@ -258,7 +258,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
     const content1 = await consumeStream(result1.Body as Readable);
     expect(content1).toBe(testData);
@@ -268,7 +268,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
     const content2 = await consumeStream(result2.Body as Readable);
     expect(content2).toBe(testData);
@@ -278,7 +278,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
     const content3 = await consumeStream(result3.Body as Readable);
     expect(content3).toBe(testData);
@@ -300,7 +300,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
     const content1 = await consumeStream(result1.Body as Readable);
     expect(content1).toBe(testData1);
@@ -310,7 +310,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
     const content2 = await consumeStream(result2.Body as Readable);
     expect(content2).toBe(testData2);
@@ -320,7 +320,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
     const content3 = await consumeStream(result3.Body as Readable);
     expect(content3).toBe(testData3);
@@ -330,7 +330,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
     const content4 = await consumeStream(result4.Body as Readable);
     expect(content4).toBe(testData3);
@@ -346,7 +346,7 @@ describe("Stream Mocking", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        }),
+        })
       );
       const content = await consumeStreamToBuffer(result.Body as Readable);
       expect(content.equals(testData)).toBe(true);
@@ -361,7 +361,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     const content = await consumeStreamToBuffer(result.Body as Readable);
@@ -376,7 +376,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     const content = await consumeStream(result.Body as Readable);
@@ -394,9 +394,9 @@ describe("Stream Mocking", () => {
           new GetObjectCommand({
             Bucket: "test-bucket",
             Key: "test-key",
-          }),
+          })
         )
-        .then((result) => consumeStream(result.Body as Readable)),
+        .then((result) => consumeStream(result.Body as Readable))
     );
 
     const results = await Promise.all(promises);
@@ -413,7 +413,7 @@ describe("Stream Mocking", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     const content = await consumeStream(result.Body as Readable);
@@ -439,14 +439,14 @@ describe("Delay Simulation", () => {
       .on(GetObjectCommand)
       .resolvesWithDelay(
         { Body: "delayed data" as unknown as GetObjectCommandOutput["Body"] },
-        100,
+        100
       );
 
     const result = await s3Client.send(
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     const endTime = Date.now();
@@ -463,8 +463,8 @@ describe("Delay Simulation", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toThrow("Delayed error");
 
     const endTime = Date.now();
@@ -477,14 +477,14 @@ describe("Delay Simulation", () => {
       .on(GetObjectCommand)
       .resolvesWithDelay(
         { Body: "instant" as unknown as GetObjectCommandOutput["Body"] },
-        0,
+        0
       );
 
     const result = await s3Client.send(
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     const endTime = Date.now();
@@ -500,8 +500,8 @@ describe("Delay Simulation", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toThrow("Instant error");
   });
 });
@@ -531,8 +531,8 @@ describe("AWS Error Simulation", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "missing-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toMatchObject({
       code: "NoSuchKey",
       statusCode: 404,
@@ -548,8 +548,8 @@ describe("AWS Error Simulation", () => {
         new GetObjectCommand({
           Bucket: "missing-bucket",
           Key: "test-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toMatchObject({
       code: "NoSuchBucket",
       statusCode: 404,
@@ -565,8 +565,8 @@ describe("AWS Error Simulation", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "protected-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toMatchObject({
       code: "AccessDenied",
       statusCode: 403,
@@ -582,8 +582,8 @@ describe("AWS Error Simulation", () => {
         new GetItemCommand({
           TableName: "missing-table",
           Key: marshall({ id: "123" }),
-        }),
-      ),
+        })
+      )
     ).rejects.toMatchObject({
       code: "ResourceNotFoundException",
       statusCode: 400,
@@ -599,8 +599,8 @@ describe("AWS Error Simulation", () => {
         new GetItemCommand({
           TableName: "test-table",
           Key: marshall({ id: "123" }),
-        }),
-      ),
+        })
+      )
     ).rejects.toMatchObject({
       code: "ConditionalCheckFailedException",
       statusCode: 400,
@@ -615,8 +615,8 @@ describe("AWS Error Simulation", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toMatchObject({
       code: "Throttling",
       statusCode: 400,
@@ -632,8 +632,8 @@ describe("AWS Error Simulation", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toMatchObject({
       code: "InternalServerError",
       statusCode: 500,
@@ -655,8 +655,8 @@ describe("AWS Error Simulation", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toMatchObject({
       message: "Custom error",
       name: "CustomErrorType",
@@ -689,7 +689,7 @@ describe("Fixture Loading", () => {
     mkdirSync(testDirectory, { recursive: true });
     writeFileSync(
       jsonFile,
-      JSON.stringify({ Body: "file content", ContentType: "application/json" }),
+      JSON.stringify({ Body: "file content", ContentType: "application/json" })
     );
 
     s3Mock.on(GetObjectCommand).resolvesFromFile(jsonFile);
@@ -698,7 +698,7 @@ describe("Fixture Loading", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     expect(result.Body).toBe("file content");
@@ -725,7 +725,7 @@ describe("Fixture Loading", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     expect(result).toBe("plain text response");

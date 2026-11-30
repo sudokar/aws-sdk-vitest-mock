@@ -170,28 +170,28 @@ describe("paginator-helpers", () => {
 
     it("should throw TypeError for pageSize of 0", () => {
       expect(() =>
-        createPaginatedResponses([1, 2, 3], { pageSize: 0 }),
+        createPaginatedResponses([1, 2, 3], { pageSize: 0 })
       ).toThrow(TypeError);
       expect(() =>
-        createPaginatedResponses([1, 2, 3], { pageSize: 0 }),
+        createPaginatedResponses([1, 2, 3], { pageSize: 0 })
       ).toThrow("pageSize must be a positive integer");
     });
 
     it("should throw TypeError for negative pageSize", () => {
       expect(() =>
-        createPaginatedResponses([1, 2, 3], { pageSize: -1 }),
+        createPaginatedResponses([1, 2, 3], { pageSize: -1 })
       ).toThrow(TypeError);
       expect(() =>
-        createPaginatedResponses([1, 2, 3], { pageSize: -5 }),
+        createPaginatedResponses([1, 2, 3], { pageSize: -5 })
       ).toThrow("pageSize must be a positive integer");
     });
 
     it("should throw TypeError for non-integer pageSize", () => {
       expect(() =>
-        createPaginatedResponses([1, 2, 3], { pageSize: 2.5 }),
+        createPaginatedResponses([1, 2, 3], { pageSize: 2.5 })
       ).toThrow(TypeError);
       expect(() =>
-        createPaginatedResponses([1, 2, 3], { pageSize: 2.5 }),
+        createPaginatedResponses([1, 2, 3], { pageSize: 2.5 })
       ).toThrow("pageSize must be a positive integer");
     });
   });

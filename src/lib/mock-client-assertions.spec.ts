@@ -31,7 +31,7 @@ describe("Strict Command Verification", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     expect(s3Mock).toHaveReceivedNoOtherCommands([GetObjectCommand]);
@@ -47,7 +47,7 @@ describe("Strict Command Verification", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     await s3Client.send(
@@ -55,13 +55,13 @@ describe("Strict Command Verification", () => {
         Bucket: "test-bucket",
         Key: "test-key",
         Body: "data",
-      }),
+      })
     );
 
     expect(() => {
       expect(s3Mock).toHaveReceivedNoOtherCommands([GetObjectCommand]);
     }).toThrow(
-      "Expected AWS SDK mock to have received \u001B[90mno other commands\u001B[39m, but received: \u001B[31mPutObjectCommand\u001B[39m",
+      "Expected AWS SDK mock to have received \u001B[90mno other commands\u001B[39m, but received: \u001B[31mPutObjectCommand\u001B[39m"
     );
   });
 
@@ -75,7 +75,7 @@ describe("Strict Command Verification", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     await s3Client.send(
@@ -83,7 +83,7 @@ describe("Strict Command Verification", () => {
         Bucket: "test-bucket",
         Key: "test-key",
         Body: "data",
-      }),
+      })
     );
 
     expect(s3Mock).toHaveReceivedNoOtherCommands([
@@ -128,10 +128,10 @@ describe("Assertion Matcher Edge Cases", () => {
     });
 
     await s3Client.send(
-      new GetObjectCommand({ Bucket: "bucket1", Key: "key1" }),
+      new GetObjectCommand({ Bucket: "bucket1", Key: "key1" })
     );
     await s3Client.send(
-      new GetObjectCommand({ Bucket: "bucket2", Key: "key2" }),
+      new GetObjectCommand({ Bucket: "bucket2", Key: "key2" })
     );
 
     expect(s3Mock).toHaveReceivedNthCommandWith(2, GetObjectCommand, {
@@ -151,7 +151,7 @@ describe("Assertion Matcher Edge Cases", () => {
     });
 
     await s3Client.send(
-      new GetObjectCommand({ Bucket: "bucket1", Key: "key1" }),
+      new GetObjectCommand({ Bucket: "bucket1", Key: "key1" })
     );
 
     expect(() => {
@@ -175,17 +175,17 @@ describe("Assertion Matcher Edge Cases", () => {
     s3Mock.on(DeleteObjectCommand).resolves({});
 
     await s3Client.send(
-      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
+      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
     );
     await s3Client.send(
       new PutObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
         Body: "data",
-      }),
+      })
     );
     await s3Client.send(
-      new DeleteObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
+      new DeleteObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
     );
 
     expect(s3Mock).toHaveReceivedCommand(GetObjectCommand);

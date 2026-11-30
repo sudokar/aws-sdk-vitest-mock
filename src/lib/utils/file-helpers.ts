@@ -32,7 +32,7 @@ export const loadFixture = (filePath: string): unknown => {
         const message = getErrorMessage(error);
         throw createErrorWithCause(
           `Failed to parse JSON fixture at ${resolvedPath}: ${message}`,
-          error,
+          error
         );
       }
     }
@@ -42,7 +42,7 @@ export const loadFixture = (filePath: string): unknown => {
     const message = getErrorMessage(error);
     throw createErrorWithCause(
       `Failed to load fixture at ${resolvedPath}: ${message}`,
-      error,
+      error
     );
   }
 };

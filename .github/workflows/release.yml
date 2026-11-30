@@ -12,11 +12,6 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      NX_CLOUD_ENABLED: "false"
-      # NX_CLOUD_ACCESS_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
-      # NX_CLOUD_AUTH_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
-      # NX_CLOUD_TOKEN: ${{ secrets.NX_CLOUD_ACCESS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,6 +20,7 @@ jobs:
       - uses: oven-sh/setup-bun@v1
         with:
           bun-version: latest
+      - run: bun upgrade --canary
       - run: bun run ci
       - run: git config --global user.email "github-actions[bot]@users.noreply.github.com"
       - run: git config --global user.name "github-actions[bot]"
@@ -34,18 +30,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
           set -eo pipefail
-          bun run nx release --skip-publish --dry-run > release-output.log 2>&1
+          bun run np --dry-run > release-output.log 2>&1 || true
           cat release-output.log
-          if grep -q "No files would be changed as a result of running versioning" release-output.log; then
+          if grep -q "No changes" release-output.log 2>/dev/null; then
             echo "release_required=false" >> "$GITHUB_OUTPUT"
           else
             echo "release_required=true" >> "$GITHUB_OUTPUT"
           fi
-      - run: bun run nx release --skip-publish
-        if: steps.release_check.outputs.release_required == 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-      - run: bun run nx build
+      - run: bun run build
       - name: Publish to npm
         if: steps.release_check.outputs.release_required == 'true'
         run: |

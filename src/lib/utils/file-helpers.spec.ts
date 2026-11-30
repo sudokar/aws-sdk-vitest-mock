@@ -12,7 +12,7 @@ describe("file-helpers", () => {
     mkdirSync(testDirectory, { recursive: true });
     writeFileSync(
       jsonFile,
-      JSON.stringify({ message: "test data", count: 42 }),
+      JSON.stringify({ message: "test data", count: 42 })
     );
     writeFileSync(textFile, "plain text content");
   });
@@ -38,7 +38,7 @@ describe("file-helpers", () => {
   test("should throw TypeError for empty string filePath", () => {
     expect(() => loadFixture("")).toThrow(TypeError);
     expect(() => loadFixture("")).toThrow(
-      "filePath must be a non-empty string",
+      "filePath must be a non-empty string"
     );
   });
 
@@ -47,16 +47,16 @@ describe("file-helpers", () => {
     expect(() => loadFixture(null as unknown as string)).toThrow(TypeError);
     // eslint-disable-next-line unicorn/no-null -- Testing null input validation
     expect(() => loadFixture(null as unknown as string)).toThrow(
-      "filePath must be a non-empty string",
+      "filePath must be a non-empty string"
     );
   });
 
   test("should throw TypeError for undefined filePath", () => {
     expect(() => loadFixture(undefined as unknown as string)).toThrow(
-      TypeError,
+      TypeError
     );
     expect(() => loadFixture(undefined as unknown as string)).toThrow(
-      "filePath must be a non-empty string",
+      "filePath must be a non-empty string"
     );
   });
 });

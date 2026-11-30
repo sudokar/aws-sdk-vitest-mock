@@ -108,10 +108,10 @@ describe("stream-helpers", () => {
 
     it("should throw TypeError for undefined data", () => {
       expect(() => createStream(undefined as unknown as string)).toThrow(
-        TypeError,
+        TypeError
       );
       expect(() => createStream(undefined as unknown as string)).toThrow(
-        "data must be a string, Buffer, or Uint8Array",
+        "data must be a string, Buffer, or Uint8Array"
       );
     });
 
@@ -120,7 +120,7 @@ describe("stream-helpers", () => {
       expect(() => createStream(null)).toThrow(TypeError);
       // eslint-disable-next-line unicorn/no-null -- Testing null input validation
       expect(() => createStream(null)).toThrow(
-        "data must be a string, Buffer, or Uint8Array",
+        "data must be a string, Buffer, or Uint8Array"
       );
     });
   });

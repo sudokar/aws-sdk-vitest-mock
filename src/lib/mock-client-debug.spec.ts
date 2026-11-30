@@ -92,7 +92,7 @@ describe("Global Debug Configuration", () => {
       expect(consoleSpy).toHaveBeenCalled();
       const calls = consoleSpy.mock.calls.map((call) => String(call[0]));
       const hasDebugLog = calls.some((call) =>
-        call.includes("aws-sdk-vitest-mock(debug):"),
+        call.includes("aws-sdk-vitest-mock(debug):")
       );
       expect(hasDebugLog).toBe(true);
     });
@@ -109,17 +109,17 @@ describe("Global Debug Configuration", () => {
       const dynamoClient = new DynamoDBClient({});
 
       await s3Client.send(
-        new GetObjectCommand({ Bucket: "test", Key: "test" }),
+        new GetObjectCommand({ Bucket: "test", Key: "test" })
       );
       await dynamoClient.send(
-        new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } }),
+        new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } })
       );
 
       expect(consoleSpy).toHaveBeenCalled();
       const calls = consoleSpy.mock.calls.map((call) => String(call[0]));
       const s3Logs = calls.filter((call) => call.includes("GetObjectCommand"));
       const dynamoLogs = calls.filter((call) =>
-        call.includes("GetItemCommand"),
+        call.includes("GetItemCommand")
       );
 
       expect(s3Logs.length).toBeGreaterThan(0);
@@ -152,7 +152,7 @@ describe("Global Debug Configuration", () => {
       expect(consoleSpy).toHaveBeenCalled();
       const calls = consoleSpy.mock.calls.map((call) => String(call[0]));
       const hasDebugLog = calls.some((call) =>
-        call.includes("aws-sdk-vitest-mock(debug):"),
+        call.includes("aws-sdk-vitest-mock(debug):")
       );
       expect(hasDebugLog).toBe(true);
     });
@@ -173,23 +173,23 @@ describe("Global Debug Configuration", () => {
 
       consoleSpy.mockClear();
       await s3Client.send(
-        new GetObjectCommand({ Bucket: "test", Key: "test" }),
+        new GetObjectCommand({ Bucket: "test", Key: "test" })
       );
 
       // S3 should not log
       const s3Calls = consoleSpy.mock.calls.filter((call) =>
-        String(call[0]).includes("GetObjectCommand"),
+        String(call[0]).includes("GetObjectCommand")
       );
       expect(s3Calls.length).toBe(0);
 
       consoleSpy.mockClear();
       await dynamoClient.send(
-        new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } }),
+        new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } })
       );
 
       // DynamoDB should log
       const dynamoCalls = consoleSpy.mock.calls.filter((call) =>
-        String(call[0]).includes("GetItemCommand"),
+        String(call[0]).includes("GetItemCommand")
       );
       expect(dynamoCalls.length).toBeGreaterThan(0);
     });
@@ -315,7 +315,7 @@ describe("Global Debug Configuration", () => {
 
       const calls = consoleSpy.mock.calls.map((call) => String(call[0]));
       const resetLog = calls.find((call) =>
-        call.includes("Clearing call history"),
+        call.includes("Clearing call history")
       );
       expect(resetLog).toBeDefined();
     });
@@ -341,7 +341,7 @@ describe("Global Debug Configuration", () => {
 
       const calls = consoleSpy.mock.calls.map((call) => String(call[0]));
       const restoreLog = calls.find((call) =>
-        call.includes("Restoring original client behavior"),
+        call.includes("Restoring original client behavior")
       );
       expect(restoreLog).toBeDefined();
     });
@@ -369,7 +369,7 @@ describe("Global Debug Configuration", () => {
       expect(consoleSpy).toHaveBeenCalled();
       const calls = consoleSpy.mock.calls.map((call) => String(call[0]));
       const hasDebugLog = calls.some((call) =>
-        call.includes("aws-sdk-vitest-mock(debug):"),
+        call.includes("aws-sdk-vitest-mock(debug):")
       );
       expect(hasDebugLog).toBe(true);
     });
@@ -446,13 +446,13 @@ describe("Global Debug Configuration", () => {
       const client = new S3Client({});
 
       await expect(
-        client.send(new GetObjectCommand({ Bucket: "test", Key: "test" })),
+        client.send(new GetObjectCommand({ Bucket: "test", Key: "test" }))
       ).rejects.toThrow();
 
       expect(consoleSpy).toHaveBeenCalled();
       const calls = consoleSpy.mock.calls.map((call) => String(call[0]));
       const noMockLog = calls.find((call) =>
-        call.includes("No mocks configured"),
+        call.includes("No mocks configured")
       );
       expect(noMockLog).toBeDefined();
     });
@@ -484,7 +484,7 @@ describe("Debug Mode", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     expect(consoleSpy).not.toHaveBeenCalled();
@@ -500,14 +500,14 @@ describe("Debug Mode", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     // Check that configuration was logged
     const configCall = consoleSpy.mock.calls.find(
       (call: unknown[]) =>
         typeof call[0] === "string" &&
-        call[0].includes("Configured resolves for GetObjectCommand"),
+        call[0].includes("Configured resolves for GetObjectCommand")
     );
     expect(configCall).toBeDefined();
 
@@ -515,7 +515,7 @@ describe("Debug Mode", () => {
     const commandLog = consoleSpy.mock.calls.find(
       (call: unknown[]) =>
         typeof call[0] === "string" &&
-        call[0].includes("Received command: GetObjectCommand"),
+        call[0].includes("Received command: GetObjectCommand")
     );
     expect(commandLog).toBeDefined();
     const commandLogText = String(commandLog?.[0] ?? "");
@@ -528,14 +528,14 @@ describe("Debug Mode", () => {
     const foundCall = consoleSpy.mock.calls.find(
       (call: unknown[]) =>
         typeof call[0] === "string" &&
-        call[0].includes("Found 1 mock(s) for GetObjectCommand"),
+        call[0].includes("Found 1 mock(s) for GetObjectCommand")
     );
     expect(foundCall).toBeDefined();
 
     const usingCall = consoleSpy.mock.calls.find(
       (call: unknown[]) =>
         typeof call[0] === "string" &&
-        call[0].includes("Using mock at index 0 for GetObjectCommand"),
+        call[0].includes("Using mock at index 0 for GetObjectCommand")
     );
     expect(usingCall).toBeDefined();
   });
@@ -598,7 +598,7 @@ describe("Debug Mode", () => {
     const call = consoleSpy.mock.calls[0]?.[0] as string;
     expect(call).toContain("aws-sdk-vitest-mock(debug):");
     expect(call).toContain(
-      "Restoring original client behavior and clearing all mocks",
+      "Restoring original client behavior and clearing all mocks"
     );
   });
 
@@ -610,8 +610,8 @@ describe("Debug Mode", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toThrow();
 
     expect(consoleSpy).toHaveBeenCalled();
@@ -629,15 +629,15 @@ describe("Debug Mode", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        }),
-      ),
+        })
+      )
     ).rejects.toThrow();
 
     // Check that mocks were found
     const foundCall = consoleSpy.mock.calls.find(
       (call: unknown[]) =>
         typeof call[0] === "string" &&
-        call[0].includes("Found 1 mock(s) for GetObjectCommand"),
+        call[0].includes("Found 1 mock(s) for GetObjectCommand")
     );
     expect(foundCall).toBeDefined();
 
@@ -645,7 +645,7 @@ describe("Debug Mode", () => {
     const noMatchLog = consoleSpy.mock.calls.find(
       (call: unknown[]) =>
         typeof call[0] === "string" &&
-        call[0].includes("No matching mock found for GetObjectCommand"),
+        call[0].includes("No matching mock found for GetObjectCommand")
     );
     expect(noMatchLog).toBeDefined();
     const noMatchLogText = String(noMatchLog?.[0] ?? "");
@@ -669,14 +669,14 @@ describe("Debug Mode", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     // Check that one-time mock removal was logged
     const removeCall = consoleSpy.mock.calls.find(
       (call: unknown[]) =>
         typeof call[0] === "string" &&
-        call[0].includes("Removed one-time mock for GetObjectCommand"),
+        call[0].includes("Removed one-time mock for GetObjectCommand")
     );
     expect(removeCall).toBeDefined();
   });
@@ -693,7 +693,7 @@ describe("Debug Mode", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      }),
+      })
     );
 
     expect(consoleSpy).not.toHaveBeenCalled();

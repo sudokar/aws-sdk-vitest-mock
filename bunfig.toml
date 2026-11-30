@@ -1,0 +1,16 @@
+[fmt]
+# Formatting configuration
+singleQuote = false
+printWidth = 80
+semi = true
+trailingComma = "es5"
+
+[lint]
+# Linting configuration (no custom rules — using bun defaults)
+typeAware = true
+
+[test]
+# Test configuration
+globals = "vitest"
+environment = "node"
+coverage = true

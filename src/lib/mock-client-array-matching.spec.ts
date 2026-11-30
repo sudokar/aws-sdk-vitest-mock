@@ -82,7 +82,7 @@ describe("Array Matching in Command Inputs", () => {
               Value: "true",
             },
           ],
-        }),
+        })
       );
 
       expect(result.User?.Username).toBe("mockUsername");
@@ -108,7 +108,7 @@ describe("Array Matching in Command Inputs", () => {
               },
             ],
           },
-          { strict: true },
+          { strict: true }
         )
         .resolves({
           User: {
@@ -131,7 +131,7 @@ describe("Array Matching in Command Inputs", () => {
               Value: "true",
             },
           ],
-        }),
+        })
       );
 
       expect(result.User?.Username).toBe("mockUsername");
@@ -163,8 +163,8 @@ describe("Array Matching in Command Inputs", () => {
                 Value: "mockEmail",
               },
             ],
-          }),
-        ),
+          })
+        )
       ).rejects.toThrow("No matching mock found");
     });
 
@@ -199,7 +199,7 @@ describe("Array Matching in Command Inputs", () => {
               Value: "true",
             },
           ],
-        }),
+        })
       );
 
       expect(result.User?.Username).toBe("testuser");
@@ -219,7 +219,7 @@ describe("Array Matching in Command Inputs", () => {
               },
             ],
           },
-          { strict: true },
+          { strict: true }
         )
         .resolves({
           User: { Username: "testuser" },
@@ -240,8 +240,8 @@ describe("Array Matching in Command Inputs", () => {
                 Value: "true",
               },
             ],
-          }),
-        ),
+          })
+        )
       ).rejects.toThrow("No matching mock found");
     });
 
@@ -261,7 +261,7 @@ describe("Array Matching in Command Inputs", () => {
           UserPoolId: "mockUserPoolId",
           Username: "mockUsername",
           UserAttributes: [],
-        }),
+        })
       );
 
       expect(result.User?.Username).toBe("testuser");
@@ -305,7 +305,7 @@ describe("Array Matching in Command Inputs", () => {
               { Key: "Application", Value: "webapp" },
             ],
           },
-        }),
+        })
       );
 
       expect(result.VersionId).toBe("version1");
@@ -328,7 +328,7 @@ describe("Array Matching in Command Inputs", () => {
           Tagging: {
             TagSet: [{ Key: "Environment", Value: "dev" }],
           },
-        }),
+        })
       );
 
       expect(result.VersionId).toBe("version2");
@@ -398,7 +398,7 @@ describe("Array Matching in Command Inputs", () => {
               },
             ],
           },
-        }),
+        })
       );
 
       expect(result.UnprocessedItems).toEqual({});
@@ -437,7 +437,7 @@ describe("Array Matching in Command Inputs", () => {
           Metadata: {
             tags: "tag1,tag2,tag3",
           },
-        }),
+        })
       );
 
       expect(result.ETag).toBe("etag1");
@@ -491,7 +491,7 @@ describe("Array Matching in Command Inputs", () => {
               },
             ],
           },
-        }),
+        })
       );
 
       expect(result.UnprocessedItems).toEqual({});
@@ -528,7 +528,7 @@ describe("Array Matching in Command Inputs", () => {
           UserPoolId: "mockUserPoolId",
           Username: "mockUsername",
           UserAttributes: [],
-        }),
+        })
       );
 
       expect(result1.User?.Username).toBe("testuser");
@@ -550,8 +550,8 @@ describe("Array Matching in Command Inputs", () => {
             Username: "mockUsername",
             // @ts-expect-error - Testing invalid input type
             UserAttributes: "not-an-array",
-          }),
-        ),
+          })
+        )
       ).rejects.toThrow("No matching mock found");
     });
 
@@ -579,7 +579,7 @@ describe("Array Matching in Command Inputs", () => {
               Name: "email",
             },
           ],
-        }),
+        })
       );
 
       expect(result.User?.Username).toBe("testuser");

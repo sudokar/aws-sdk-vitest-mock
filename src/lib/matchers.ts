@@ -22,7 +22,7 @@ const getCommandCalls = (stub: AwsClientStub): ReceivedCall[] => {
 
   return Array.isArray(rawCalls)
     ? rawCalls.filter(
-        (call): call is ReceivedCall => Array.isArray(call) && call.length > 0,
+        (call): call is ReceivedCall => Array.isArray(call) && call.length > 0
       )
     : [];
 };
@@ -60,7 +60,7 @@ export const matchers = {
    */
   toHaveReceivedCommand<TInput extends object, TOutput extends MetadataBearer>(
     received: AwsClientStub,
-    command: CommandConstructor<TInput, TOutput>,
+    command: CommandConstructor<TInput, TOutput>
   ): MatcherResult {
     const calls = getCommandCalls(received);
     const pass = calls.some(([cmd]) => cmd instanceof command);
@@ -112,10 +112,10 @@ export const matchers = {
   >(
     received: AwsClientStub,
     command: CommandConstructor<TInput, TOutput>,
-    times: number,
+    times: number
   ): MatcherResult {
     const calls = getCommandCalls(received).filter(
-      (call) => call[0] instanceof command,
+      (call) => call[0] instanceof command
     );
     const pass = calls.length === times;
     const commandName = command.name;
@@ -157,10 +157,10 @@ export const matchers = {
     this: { equals: (a: unknown, b: unknown) => boolean },
     received: AwsClientStub,
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): MatcherResult {
     const calls = getCommandCalls(received).filter(
-      (call) => call[0] instanceof command,
+      (call) => call[0] instanceof command
     );
     const pass = calls.some((call) => this.equals(call[0].input, input));
     const commandName = command.name;
@@ -171,7 +171,7 @@ export const matchers = {
         if (pass) {
           const commandName_colored = colors.red(commandName);
           const input_colored = colors.cyan(
-            JSON.stringify(input, undefined, 2),
+            JSON.stringify(input, undefined, 2)
           );
           return `Expected AWS SDK mock not to have received command ${commandName_colored} with input:\n${input_colored}`;
         }
@@ -179,7 +179,7 @@ export const matchers = {
         if (calls.length === 0) {
           const commandName_colored = colors.red(commandName);
           const input_colored = colors.cyan(
-            JSON.stringify(input, undefined, 2),
+            JSON.stringify(input, undefined, 2)
           );
           const neverCalled = colors.gray(`${commandName} was never called`);
           return `Expected AWS SDK mock to have received command ${commandName_colored} with input:\n${input_colored}\n\nBut ${neverCalled}`;
@@ -194,7 +194,7 @@ export const matchers = {
         const actualInputs_colored = colors.yellow(
           actualInputs
             .map((inp) => JSON.stringify(inp, undefined, 2))
-            .join("\n\n"),
+            .join("\n\n")
         );
         return `Expected AWS SDK mock to have received command ${commandName_colored} with input:\n${input_colored}\n\n${butReceived} ${commandName_yellow} ${withText}:\n${actualInputs_colored}`;
       },
@@ -234,7 +234,7 @@ export const matchers = {
     received: AwsClientStub,
     n: number,
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): MatcherResult {
     const calls = getCommandCalls(received);
     const nthCall = calls[n - 1];
@@ -259,7 +259,7 @@ export const matchers = {
         if (!nthCall) {
           const nColored = colors.magenta(n.toString());
           const onlyReceived = colors.gray(
-            `only received ${calls.length} call(s)`,
+            `only received ${calls.length} call(s)`
           );
           return `Expected AWS SDK mock to have received at least ${nColored} call(s), but ${onlyReceived}`;
         }
@@ -279,7 +279,7 @@ export const matchers = {
         const inputColored = colors.cyan(JSON.stringify(input, undefined, 2));
         const butReceived = colors.gray("But received");
         const actualInputColored = colors.yellow(
-          JSON.stringify(actualInput, undefined, 2),
+          JSON.stringify(actualInput, undefined, 2)
         );
         return `Expected AWS SDK mock nth (${nColored}) command ${commandNameColored} with input:\n${inputColored}\n\n${butReceived}:\n${actualInputColored}`;
       },
@@ -314,10 +314,10 @@ export const matchers = {
     received: AwsClientStub,
     n: number,
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): MatcherResult {
     const calls = getCommandCalls(received).filter(
-      (call) => call[0] instanceof command,
+      (call) => call[0] instanceof command
     );
     const nthCall = calls[n - 1];
     const pass = Boolean(nthCall) && this.equals(nthCall?.[0].input, input);
@@ -350,10 +350,10 @@ export const matchers = {
     TOutput extends MetadataBearer,
   >(
     received: AwsClientStub,
-    command: CommandConstructor<TInput, TOutput>,
+    command: CommandConstructor<TInput, TOutput>
   ): MatcherResult {
     const count = getCommandCalls(received).filter(
-      (call) => call[0] instanceof command,
+      (call) => call[0] instanceof command
     ).length;
     const pass = count === 1;
 
@@ -384,10 +384,10 @@ export const matchers = {
     this: { equals: (a: unknown, b: unknown) => boolean },
     received: AwsClientStub,
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): MatcherResult {
     const calls = getCommandCalls(received).filter(
-      (call) => call[0] instanceof command,
+      (call) => call[0] instanceof command
     );
     const pass = calls.length === 1 && this.equals(calls[0]?.[0].input, input);
 
@@ -421,10 +421,10 @@ export const matchers = {
     this: { equals: (a: unknown, b: unknown) => boolean },
     received: AwsClientStub,
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): MatcherResult {
     const calls = getCommandCalls(received).filter(
-      (call) => call[0] instanceof command,
+      (call) => call[0] instanceof command
     );
     const lastCall = calls.at(-1);
     const pass = Boolean(lastCall) && this.equals(lastCall?.[0].input, input);
@@ -485,13 +485,13 @@ export const matchers = {
    */
   toHaveReceivedNoOtherCommands(
     received: AwsClientStub,
-    expectedCommands: AwsCommandConstructor[] = [],
+    expectedCommands: AwsCommandConstructor[] = []
   ): MatcherResult {
     const calls = getCommandCalls(received);
     const unexpectedCalls = calls.filter((call) => {
       const command = call[0];
       return !expectedCommands.some(
-        (expectedCommand) => command instanceof expectedCommand,
+        (expectedCommand) => command instanceof expectedCommand
       );
     });
 
@@ -527,7 +527,7 @@ export interface AwsSdkMatchers<R = unknown> {
    * @param command - The command constructor to check for
    */
   toHaveReceivedCommand<TInput extends object, TOutput extends MetadataBearer>(
-    command: CommandConstructor<TInput, TOutput>,
+    command: CommandConstructor<TInput, TOutput>
   ): R;
 
   /**
@@ -540,7 +540,7 @@ export interface AwsSdkMatchers<R = unknown> {
     TOutput extends MetadataBearer,
   >(
     command: CommandConstructor<TInput, TOutput>,
-    times: number,
+    times: number
   ): R;
 
   /**
@@ -553,7 +553,7 @@ export interface AwsSdkMatchers<R = unknown> {
     TOutput extends MetadataBearer,
   >(
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): R;
 
   /**
@@ -568,7 +568,7 @@ export interface AwsSdkMatchers<R = unknown> {
   >(
     n: number,
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): R;
 
   /**
@@ -581,7 +581,7 @@ export interface AwsSdkMatchers<R = unknown> {
   >(
     n: number,
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): R;
 
   /** Assert that a command was received exactly once. */
@@ -589,7 +589,7 @@ export interface AwsSdkMatchers<R = unknown> {
     TInput extends object,
     TOutput extends MetadataBearer,
   >(
-    command: CommandConstructor<TInput, TOutput>,
+    command: CommandConstructor<TInput, TOutput>
   ): R;
 
   /** Assert that a command was received exactly once, with the given input. */
@@ -598,7 +598,7 @@ export interface AwsSdkMatchers<R = unknown> {
     TOutput extends MetadataBearer,
   >(
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): R;
 
   /** Assert that the last call of a command type had the given input. */
@@ -607,7 +607,7 @@ export interface AwsSdkMatchers<R = unknown> {
     TOutput extends MetadataBearer,
   >(
     command: CommandConstructor<TInput, TOutput>,
-    input: TInput,
+    input: TInput
   ): R;
 
   /** Assert that any command was received. */
