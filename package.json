@@ -31,7 +31,6 @@
     "lint:fix": "bun lint --fix src",
     "test": "vitest run",
     "build": "bun build.mjs",
-    "release": "np --no-publish --no-test --no-ci",
     "docs": "node --import ./tools/typedoc-ts6-shim.mjs ./node_modules/.bin/typedoc && touch docs/.nojekyll",
     "docs:watch": "node --import ./tools/typedoc-ts6-shim.mjs ./node_modules/.bin/typedoc --watch",
     "docs:serve": "bun run docs && bunx http-server docs -o"
