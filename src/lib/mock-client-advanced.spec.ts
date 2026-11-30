@@ -76,7 +76,7 @@ describe("client access in handler", () => {
       });
 
     const response = await client.send(
-      new GetObjectCommand({ Bucket: "b", Key: "k" })
+      new GetObjectCommand({ Bucket: "b", Key: "k" }),
     );
     expect(response.Body).toBe("client-access-once");
   });
@@ -98,7 +98,7 @@ describe("client access in handler", () => {
       });
 
     const response = await client.send(
-      new GetObjectCommand({ Bucket: "b", Key: "k" })
+      new GetObjectCommand({ Bucket: "b", Key: "k" }),
     );
     expect(response.Body).toBe("client-access");
   });
@@ -126,8 +126,8 @@ describe("Error Handling Edge Cases", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        })
-      )
+        }),
+      ),
     ).rejects.toThrow("Synchronous error");
   });
 
@@ -142,8 +142,8 @@ describe("Error Handling Edge Cases", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        })
-      )
+        }),
+      ),
     ).rejects.toThrow("Async error");
   });
 
@@ -159,8 +159,8 @@ describe("Error Handling Edge Cases", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        })
-      )
+        }),
+      ),
     ).rejects.toMatchObject({
       message: "Main error",
       cause: rootCause,
@@ -177,8 +177,8 @@ describe("Error Handling Edge Cases", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        })
-      )
+        }),
+      ),
     ).rejects.toThrow("string error");
   });
 
@@ -198,7 +198,7 @@ describe("Error Handling Edge Cases", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      })
+      }),
     );
 
     const stream = result.Body as Readable;
@@ -224,8 +224,8 @@ describe("Error Handling Edge Cases", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        })
-      )
+        }),
+      ),
     ).rejects.toThrow("First error");
 
     await expect(
@@ -233,15 +233,15 @@ describe("Error Handling Edge Cases", () => {
         new GetObjectCommand({
           Bucket: "test-bucket",
           Key: "test-key",
-        })
-      )
+        }),
+      ),
     ).rejects.toThrow("Second error");
 
     const result = await s3Client.send(
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      })
+      }),
     );
 
     expect(result.Body).toBe("success");
@@ -273,13 +273,13 @@ describe("Concurrent Operations", () => {
 
     const promises = [
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "file1.txt" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "file1.txt" }),
       ),
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "file2.txt" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "file2.txt" }),
       ),
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "file3.txt" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "file3.txt" }),
       ),
     ];
 
@@ -308,13 +308,13 @@ describe("Concurrent Operations", () => {
 
     const promises = [
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
       ),
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
       ),
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
       ),
     ];
 
@@ -339,8 +339,8 @@ describe("Concurrent Operations", () => {
 
     const promises = Array.from({ length: 10 }, () =>
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
-      )
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
+      ),
     );
 
     await Promise.all(promises);
@@ -358,13 +358,13 @@ describe("Concurrent Operations", () => {
 
     const results = await Promise.allSettled([
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "success.txt" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "success.txt" }),
       ),
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "error.txt" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "error.txt" }),
       ),
       s3Client.send(
-        new GetObjectCommand({ Bucket: "test-bucket", Key: "success.txt" })
+        new GetObjectCommand({ Bucket: "test-bucket", Key: "success.txt" }),
       ),
     ]);
 

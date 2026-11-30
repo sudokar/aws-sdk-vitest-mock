@@ -25,7 +25,7 @@ describe("Mock Lifecycle - Reset Functionality", () => {
 
     const client = new S3Client({});
     await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "reset.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "reset.txt" }),
     );
     expect(s3Mock.calls()).toHaveLength(1);
 
@@ -35,7 +35,7 @@ describe("Mock Lifecycle - Reset Functionality", () => {
 
     // Mock should still work after reset
     const result = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "reset.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "reset.txt" }),
     );
     expect(result.Body).toBe("before-reset");
     expect(s3Mock.calls()).toHaveLength(1);
@@ -49,7 +49,7 @@ describe("Mock Lifecycle - Reset Functionality", () => {
       .resolves({ Body: "test" as unknown as GetObjectCommandOutput["Body"] });
 
     await s3Client.send(
-      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
+      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
     );
     expect(s3Mock).toHaveReceivedCommandTimes(GetObjectCommand, 1);
 
@@ -59,7 +59,7 @@ describe("Mock Lifecycle - Reset Functionality", () => {
 
     // Mock should still work after reset
     const result = await s3Client.send(
-      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
+      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
     );
     expect(result.Body).toBe("test");
   });
@@ -83,7 +83,7 @@ describe("Mock Lifecycle - Reset Functionality", () => {
     });
 
     const firstResult = await s3Client.send(
-      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
+      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
     );
     expect(firstResult.Body).toBe("first-mock");
 
@@ -95,7 +95,7 @@ describe("Mock Lifecycle - Reset Functionality", () => {
     });
 
     const result = await s3Client.send(
-      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
+      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
     );
 
     expect(result.Body).toBe("second-mock");
@@ -134,7 +134,7 @@ describe("Mock Lifecycle - Multiple Mocks", () => {
     const client = new S3Client({});
 
     const result = await client.send(
-      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" })
+      new GetObjectCommand({ Bucket: "test-bucket", Key: "test-key" }),
     );
 
     // Second mock should override first since they're on the same class

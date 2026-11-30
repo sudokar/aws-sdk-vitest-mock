@@ -31,7 +31,7 @@ describe("mockClient - Basic Functionality", () => {
 
     const client = new S3Client({});
     const result = await client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
     );
 
     expect(result.Body).toBe("test data");
@@ -47,10 +47,10 @@ describe("mockClient - Basic Functionality", () => {
 
     const client = new S3Client({});
     const result1 = await client.send(
-      new GetObjectCommand({ Bucket: "bucket1", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "bucket1", Key: "test.txt" }),
     );
     const result2 = await client.send(
-      new GetObjectCommand({ Bucket: "bucket2", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "bucket2", Key: "test.txt" }),
     );
 
     expect(result1.Body).toBe("data1");
@@ -69,7 +69,7 @@ describe("mockClient - Basic Functionality", () => {
         Key: "file.txt",
         Body: "some content",
         ContentType: "text/plain",
-      })
+      }),
     );
 
     expect(result.ETag).toBe("abc123");
@@ -91,7 +91,7 @@ describe("mockClient - Basic Functionality", () => {
         Key: "file.txt",
         Body: "content",
         Metadata: { env: "dev", version: "1" },
-      })
+      }),
     );
 
     const fallback = await client.send(
@@ -99,7 +99,7 @@ describe("mockClient - Basic Functionality", () => {
         Bucket: "nested-bucket",
         Key: "file.txt",
         Body: "content",
-      })
+      }),
     );
 
     expect(matched.ETag).toBe("nested");
@@ -111,7 +111,7 @@ describe("mockClient - Basic Functionality", () => {
 
     const client = new S3Client({});
     await expect(
-      client.send(new GetObjectCommand({ Bucket: "test", Key: "string.txt" }))
+      client.send(new GetObjectCommand({ Bucket: "test", Key: "string.txt" })),
     ).rejects.toThrow("String failure");
   });
 
@@ -120,7 +120,7 @@ describe("mockClient - Basic Functionality", () => {
 
     const client = new S3Client({});
     await expect(
-      client.send(new GetObjectCommand({ Bucket: "test", Key: "missing.txt" }))
+      client.send(new GetObjectCommand({ Bucket: "test", Key: "missing.txt" })),
     ).rejects.toThrow("Not found");
   });
 });
@@ -135,7 +135,7 @@ describe("mockClientInstance", () => {
     });
 
     const result = await clientInstance.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
     );
 
     expect(result.Body).toBe("instance data");
@@ -156,10 +156,10 @@ describe("mockClientInstance", () => {
       });
 
     const result1 = await clientInstance.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
     );
     const result2 = await clientInstance.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
     );
 
     expect(result1.Body).toBe("first");
@@ -176,10 +176,10 @@ describe("mockClientInstance", () => {
     });
 
     await clientInstance.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test1.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test1.txt" }),
     );
     await clientInstance.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test2.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test2.txt" }),
     );
 
     const calls = mock.calls();
@@ -196,7 +196,7 @@ describe("mockClientInstance", () => {
     });
 
     await clientInstance.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
     );
     expect(mock.calls()).toHaveLength(1);
 
@@ -206,7 +206,7 @@ describe("mockClientInstance", () => {
 
     // Mock should still work after reset
     const result = await clientInstance.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
     );
     expect(result.Body).toBe("data");
     expect(mock.calls()).toHaveLength(1);
@@ -230,10 +230,10 @@ describe("Multiple Clients", () => {
     const ddb = new DynamoDBClient({});
 
     const s3Response = await s3.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
     );
     const ddbResponse = await ddb.send(
-      new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } })
+      new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } }),
     );
 
     expect(s3Response.Body).toBe("s3-data");
@@ -251,7 +251,7 @@ describe("Multiple Clients", () => {
     const client = new S3Client({});
 
     await expect(
-      client.send(new GetObjectCommand({ Bucket: "test", Key: "missing.txt" }))
+      client.send(new GetObjectCommand({ Bucket: "test", Key: "missing.txt" })),
     ).rejects.toThrow();
 
     s3Mock.restore();

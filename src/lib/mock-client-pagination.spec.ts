@@ -20,7 +20,7 @@ describe("Paginator Support", () => {
 
   test("should simulate DynamoDB scan pagination", async () => {
     const items = Array.from({ length: 25 }, (_, index) =>
-      marshall({ id: `item-${index + 1}` })
+      marshall({ id: `item-${index + 1}` }),
     );
 
     dynamoMock.on(ScanCommand).resolvesPaginated(items, {
@@ -34,7 +34,7 @@ describe("Paginator Support", () => {
     const result1 = await dynamoClient.send(
       new ScanCommand({
         TableName: "test-table",
-      })
+      }),
     );
 
     expect(result1.Items).toHaveLength(10);
@@ -46,7 +46,7 @@ describe("Paginator Support", () => {
       new ScanCommand({
         TableName: "test-table",
         ExclusiveStartKey: result1.LastEvaluatedKey,
-      })
+      }),
     );
 
     expect(result2.Items).toHaveLength(10);
@@ -58,7 +58,7 @@ describe("Paginator Support", () => {
       new ScanCommand({
         TableName: "test-table",
         ExclusiveStartKey: result2.LastEvaluatedKey,
-      })
+      }),
     );
 
     expect(result3.Items).toHaveLength(5);
@@ -72,7 +72,7 @@ describe("Paginator Support", () => {
     const result = await dynamoClient.send(
       new ScanCommand({
         TableName: "test-table",
-      })
+      }),
     );
 
     expect(result.Items).toEqual([]);
@@ -86,7 +86,7 @@ describe("Paginator Support", () => {
     const result = await dynamoClient.send(
       new ScanCommand({
         TableName: "test-table",
-      })
+      }),
     );
 
     expect(result.Items).toEqual(items);
@@ -96,7 +96,7 @@ describe("Paginator Support", () => {
 
   test("should handle pagination with custom token values", async () => {
     const items = Array.from({ length: 10 }, (_, index) =>
-      marshall({ id: `item-${index + 1}` })
+      marshall({ id: `item-${index + 1}` }),
     );
 
     dynamoMock.on(ScanCommand).resolvesPaginated(items, {
@@ -108,7 +108,7 @@ describe("Paginator Support", () => {
     const result1 = await dynamoClient.send(
       new ScanCommand({
         TableName: "test-table",
-      })
+      }),
     );
 
     expect(result1.Items).toHaveLength(1);
@@ -118,7 +118,7 @@ describe("Paginator Support", () => {
       new ScanCommand({
         TableName: "test-table",
         ExclusiveStartKey: result1.LastEvaluatedKey,
-      })
+      }),
     );
 
     expect(result2.Items).toHaveLength(1);
@@ -127,7 +127,7 @@ describe("Paginator Support", () => {
 
   test("should return LastEvaluatedKey as object, not string", async () => {
     const items = Array.from({ length: 3 }, (_, index) =>
-      marshall({ id: `item-${index + 1}` })
+      marshall({ id: `item-${index + 1}` }),
     );
 
     dynamoMock.on(ScanCommand).resolvesPaginated(items, {
@@ -139,7 +139,7 @@ describe("Paginator Support", () => {
     const result1 = await dynamoClient.send(
       new ScanCommand({
         TableName: "test-table",
-      })
+      }),
     );
 
     // Verify LastEvaluatedKey is an object, not a string
@@ -155,7 +155,7 @@ describe("Paginator Support", () => {
       new ScanCommand({
         TableName: "test-table",
         ExclusiveStartKey: result1.LastEvaluatedKey,
-      })
+      }),
     );
 
     expect(result2.Items).toHaveLength(1);
@@ -189,7 +189,7 @@ describe("Paginator Support", () => {
       new ScanCommand({
         TableName: "Users",
         Limit: 2,
-      })
+      }),
     );
 
     expect(page1.Items).toHaveLength(2);
@@ -209,7 +209,7 @@ describe("Paginator Support", () => {
         TableName: "Users",
         ExclusiveStartKey: page1.LastEvaluatedKey,
         Limit: 2,
-      })
+      }),
     );
 
     expect(page2.Items).toHaveLength(2);
@@ -229,7 +229,7 @@ describe("Paginator Support", () => {
         TableName: "Users",
         ExclusiveStartKey: page2.LastEvaluatedKey,
         Limit: 2,
-      })
+      }),
     );
 
     expect(page3.Items).toHaveLength(1);
@@ -260,7 +260,7 @@ describe("Paginator Support", () => {
     });
 
     const page1 = await dynamoClient.send(
-      new ScanCommand({ TableName: "Messages" })
+      new ScanCommand({ TableName: "Messages" }),
     );
 
     // LastEvaluatedKey should contain both partition and sort key
@@ -300,7 +300,7 @@ describe("Paginator Support", () => {
       new ListObjectsV2Command({
         Bucket: "my-photos",
         MaxKeys: 50,
-      })
+      }),
     );
 
     expect(page1.Contents).toHaveLength(50);
@@ -317,7 +317,7 @@ describe("Paginator Support", () => {
         Bucket: "my-photos",
         ContinuationToken: page1.NextContinuationToken,
         MaxKeys: 50,
-      })
+      }),
     );
 
     expect(page2.Contents).toHaveLength(50);

@@ -29,7 +29,7 @@ describe("Strict Matching", () => {
 
     const client = new S3Client({ region: "us-east-1" });
     const result = await client.send(
-      new GetObjectCommand({ Bucket: "b", Key: "k" })
+      new GetObjectCommand({ Bucket: "b", Key: "k" }),
     );
     expect(result.Body).toBe("strict");
   });
@@ -41,7 +41,7 @@ describe("Strict Matching", () => {
 
     const client = new S3Client({ region: "us-east-1" });
     await expect(
-      client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }))
+      client.send(new GetObjectCommand({ Bucket: "b", Key: "k" })),
     ).rejects.toThrow("No matching mock found for GetObjectCommand");
   });
 
@@ -54,7 +54,7 @@ describe("Strict Matching", () => {
           Key: "test-key",
           Metadata: { stage: "dev", "flags-copy": "true" },
         },
-        { strict: true }
+        { strict: true },
       )
       .resolves({ ETag: "strict-nested" });
 
@@ -64,7 +64,7 @@ describe("Strict Matching", () => {
         Bucket: "nested",
         Key: "test-key",
         Metadata: { stage: "dev", "flags-copy": "true" },
-      })
+      }),
     );
 
     expect(result.ETag).toBe("strict-nested");
@@ -75,7 +75,7 @@ describe("Strict Matching", () => {
       .on(
         PutObjectCommand,
         { Bucket: "nested", Metadata: { stage: "dev", "flags-copy": "true" } },
-        { strict: true }
+        { strict: true },
       )
       .resolves({ ETag: "strict-match" });
 
@@ -91,8 +91,8 @@ describe("Strict Matching", () => {
             "flags-copy": "true",
             "flags-retry": "false",
           },
-        })
-      )
+        }),
+      ),
     ).rejects.toThrow("No matching mock found for PutObjectCommand");
   });
 
@@ -117,7 +117,7 @@ describe("Strict Matching", () => {
           Bucket: "strict",
           Key: "expected-key",
         },
-        { strict: true }
+        { strict: true },
       )
       .resolves({
         Body: "should-match" as unknown as GetObjectCommandOutput["Body"],
@@ -125,7 +125,7 @@ describe("Strict Matching", () => {
 
     const client = new S3Client({ region: "us-east-1" });
     const result = await client.send(
-      new GetObjectCommand({ Bucket: "strict", Key: "expected-key" })
+      new GetObjectCommand({ Bucket: "strict", Key: "expected-key" }),
     );
 
     expect(result.Body).toBe("should-match");
@@ -154,7 +154,7 @@ describe("Matcher Edge Cases", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      })
+      }),
     );
 
     expect(result.Body).toBe("matched");
@@ -170,7 +170,7 @@ describe("Matcher Edge Cases", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "any-key",
-      })
+      }),
     );
 
     expect(result1.Body).toBe("bucket-only");
@@ -180,7 +180,7 @@ describe("Matcher Edge Cases", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "some-key",
-      })
+      }),
     );
 
     expect(result2.Body).toBe("bucket-only");
@@ -197,7 +197,7 @@ describe("Matcher Edge Cases", () => {
         Key: "test-key",
         Body: "data",
         Metadata: undefined,
-      })
+      }),
     );
 
     expect(result.ETag).toBe("undefined-match");
@@ -217,7 +217,7 @@ describe("Matcher Edge Cases", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "test-key",
-      })
+      }),
     );
 
     expect(result.Body).toBe("bucket-match");
@@ -242,7 +242,7 @@ describe("Matcher Edge Cases", () => {
           "config-level1-level2-extra": "value",
           other: "field",
         },
-      })
+      }),
     );
 
     expect(result.ETag).toBe("deep-match");
@@ -262,8 +262,8 @@ describe("Matcher Edge Cases", () => {
           Key: "test-key",
           Body: "data",
           Metadata: { env: "dev" },
-        })
-      )
+        }),
+      ),
     ).rejects.toThrow("No matching mock found");
   });
 
@@ -283,7 +283,7 @@ describe("Matcher Edge Cases", () => {
         Metadata: {
           tags: JSON.stringify(["tag1", "tag2"]),
         },
-      })
+      }),
     );
 
     expect(result.ETag).toBe("array-test");
@@ -302,7 +302,7 @@ describe("Matcher Edge Cases", () => {
       new GetObjectCommand({
         Bucket: "test-bucket",
         Key: "folder/subfolder/file-name_123.txt",
-      })
+      }),
     );
 
     expect(result.Body).toBe("special-chars");
@@ -321,7 +321,7 @@ describe("Matcher Edge Cases", () => {
         Key: "test-key",
         Body: "data",
         ContentLength: 1024,
-      })
+      }),
     );
 
     expect(result.ETag).toBe("size-match");
@@ -340,7 +340,7 @@ describe("Matcher Edge Cases", () => {
         Key: "test-key",
         Body: "data",
         ServerSideEncryption: "AES256",
-      })
+      }),
     );
 
     expect(result.ETag).toBe("encrypted");
@@ -353,7 +353,7 @@ describe("Type Safety and Validation", () => {
     const s3Client = new S3Client({});
 
     await expect(
-      s3Client.send(new GetObjectCommand({ Bucket: "test", Key: "test.txt" }))
+      s3Client.send(new GetObjectCommand({ Bucket: "test", Key: "test.txt" })),
     ).rejects.toThrow();
 
     s3Mock.restore();
@@ -368,7 +368,7 @@ describe("Type Safety and Validation", () => {
     });
 
     await expect(
-      s3Client.send(new GetObjectCommand({ Bucket: "other", Key: "test.txt" }))
+      s3Client.send(new GetObjectCommand({ Bucket: "other", Key: "test.txt" })),
     ).rejects.toThrow();
 
     s3Mock.restore();
@@ -387,10 +387,10 @@ describe("Type Safety and Validation", () => {
     dynamoMock.on(GetItemCommand).resolves({ Item: { id: { S: "1" } } });
 
     const s3Result = await s3Client.send(
-      new GetObjectCommand({ Bucket: "test", Key: "test.txt" })
+      new GetObjectCommand({ Bucket: "test", Key: "test.txt" }),
     );
     const dynamoResult = await dynamoClient.send(
-      new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } })
+      new GetItemCommand({ TableName: "test", Key: { id: { S: "1" } } }),
     );
 
     expect(s3Result.Body).toBe("s3-data");
@@ -414,7 +414,7 @@ describe("Type Safety and Validation", () => {
         Key: {
           id: { S: "1" },
         },
-      })
+      }),
     );
 
     expect(result.Item?.id.S).toBe("empty-match");

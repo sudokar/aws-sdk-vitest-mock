@@ -20,7 +20,7 @@ export class AwsError extends Error {
     message: string,
     code: string,
     statusCode?: number,
-    retryable?: boolean
+    retryable?: boolean,
   ) {
     super(message);
     this.name = code;
@@ -44,7 +44,7 @@ export const createNoSuchKeyError = (key?: string): AwsError =>
       : "The specified key does not exist.",
     "NoSuchKey",
     404,
-    false
+    false,
   );
 
 export const createNoSuchBucketError = (bucket?: string): AwsError =>
@@ -54,7 +54,7 @@ export const createNoSuchBucketError = (bucket?: string): AwsError =>
       : "The specified bucket does not exist.",
     "NoSuchBucket",
     404,
-    false
+    false,
   );
 
 export const createAccessDeniedError = (resource?: string): AwsError =>
@@ -62,7 +62,7 @@ export const createAccessDeniedError = (resource?: string): AwsError =>
     resource ? `Access Denied for resource: ${resource}` : "Access Denied",
     "AccessDenied",
     403,
-    false
+    false,
   );
 
 // DynamoDB Errors
@@ -73,7 +73,7 @@ export const createResourceNotFoundError = (resource?: string): AwsError =>
       : "Requested resource not found",
     "ResourceNotFoundException",
     400,
-    false
+    false,
   );
 
 export const createConditionalCheckFailedError = (): AwsError =>
@@ -81,7 +81,7 @@ export const createConditionalCheckFailedError = (): AwsError =>
     "The conditional request failed",
     "ConditionalCheckFailedException",
     400,
-    false
+    false,
   );
 
 // General AWS Errors
@@ -93,5 +93,5 @@ export const createInternalServerError = (): AwsError =>
     "We encountered an internal error. Please try again.",
     "InternalServerError",
     500,
-    true
+    true,
   );

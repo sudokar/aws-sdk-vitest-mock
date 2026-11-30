@@ -42,7 +42,7 @@ describe("mixed @smithy/types versions", () => {
     // We have to cast because S3Client expects its own Command type
     // In a real mixed-version scenario, this cast happens implicitly or via library boundaries
     const result = (await client.send(
-      new FakeCommand({}) as unknown as Parameters<S3Client["send"]>[0]
+      new FakeCommand({}) as unknown as Parameters<S3Client["send"]>[0],
     )) as GetObjectCommandOutput;
 
     expect(result.Body).toBe("mixed-version-success");

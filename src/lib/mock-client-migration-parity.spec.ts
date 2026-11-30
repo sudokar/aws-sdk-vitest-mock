@@ -26,7 +26,7 @@ describe("migration parity", () => {
     test("resolvesStream body supports transformToString", async () => {
       s3Mock.on(GetObjectCommand).resolvesStream("a;b");
       const response = await client.send(
-        new GetObjectCommand({ Bucket: "b", Key: "k" })
+        new GetObjectCommand({ Bucket: "b", Key: "k" }),
       );
       await expect(response.Body?.transformToString()).resolves.toBe("a;b");
     });
@@ -34,7 +34,7 @@ describe("migration parity", () => {
     test("resolvesStreamOnce body supports transformToByteArray", async () => {
       s3Mock.on(GetObjectCommand).resolvesStreamOnce("abc");
       const response = await client.send(
-        new GetObjectCommand({ Bucket: "b", Key: "k" })
+        new GetObjectCommand({ Bucket: "b", Key: "k" }),
       );
       const bytes = await response.Body?.transformToByteArray();
       expect(new TextDecoder().decode(bytes)).toBe("abc");
@@ -43,10 +43,10 @@ describe("migration parity", () => {
     test("resolvesStream body supports transformToWebStream", async () => {
       s3Mock.on(GetObjectCommand).resolvesStream("web");
       const response = await client.send(
-        new GetObjectCommand({ Bucket: "b", Key: "k" })
+        new GetObjectCommand({ Bucket: "b", Key: "k" }),
       );
       const text = await new Response(
-        response.Body?.transformToWebStream()
+        response.Body?.transformToWebStream(),
       ).text();
       expect(text).toBe("web");
     });
@@ -60,10 +60,10 @@ describe("migration parity", () => {
         .rejectsWithNoSuchKeyOnce("missing.csv");
 
       await expect(
-        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }))
+        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" })),
       ).rejects.toMatchObject({ name: "NoSuchKey" });
       await expect(
-        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }))
+        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" })),
       ).resolves.toBeDefined();
     });
 
@@ -82,17 +82,17 @@ describe("migration parity", () => {
       stub[method]();
 
       await expect(
-        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }))
+        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" })),
       ).rejects.toMatchObject({ name });
       await expect(
-        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }))
+        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" })),
       ).resolves.toBeDefined();
     });
 
     test("exported factories work with rejectsOnce", async () => {
       s3Mock.on(GetObjectCommand).rejectsOnce(createNoSuchKeyError("x"));
       await expect(
-        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }))
+        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" })),
       ).rejects.toMatchObject({ name: "NoSuchKey" });
     });
   });
@@ -101,7 +101,7 @@ describe("migration parity", () => {
     test("callsFake accepts a sync handler", async () => {
       s3Mock.on(GetObjectCommand).callsFake(() => ({ ContentLength: 3 }));
       const response = await client.send(
-        new GetObjectCommand({ Bucket: "b", Key: "k" })
+        new GetObjectCommand({ Bucket: "b", Key: "k" }),
       );
       expect(response.ContentLength).toBe(3);
     });
@@ -109,7 +109,7 @@ describe("migration parity", () => {
     test("callsFakeOnce accepts a sync handler", async () => {
       s3Mock.on(GetObjectCommand).callsFakeOnce(() => ({ ContentLength: 1 }));
       const response = await client.send(
-        new GetObjectCommand({ Bucket: "b", Key: "k" })
+        new GetObjectCommand({ Bucket: "b", Key: "k" }),
       );
       expect(response.ContentLength).toBe(1);
     });
@@ -119,7 +119,7 @@ describe("migration parity", () => {
         throw new Error("boom");
       });
       await expect(
-        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }))
+        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" })),
       ).rejects.toThrow("boom");
     });
   });
@@ -139,7 +139,7 @@ describe("migration parity", () => {
     test("includes sends that failed with no matching mock", async () => {
       s3Mock.on(GetObjectCommand, { Bucket: "other" }).resolves({});
       await expect(
-        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }))
+        client.send(new GetObjectCommand({ Bucket: "b", Key: "k" })),
       ).rejects.toThrow();
 
       expect(s3Mock.commandCalls(GetObjectCommand)).toHaveLength(1);
@@ -169,13 +169,13 @@ describe("migration parity", () => {
       });
       expect(s3Mock).not.toHaveReceivedCommandExactlyOnceWith(
         GetObjectCommand,
-        { Bucket: "b", Key: "other" }
+        { Bucket: "b", Key: "other" },
       );
 
       await client.send(new GetObjectCommand({ Bucket: "b", Key: "k" }));
       expect(s3Mock).not.toHaveReceivedCommandExactlyOnceWith(
         GetObjectCommand,
-        { Bucket: "b", Key: "k" }
+        { Bucket: "b", Key: "k" },
       );
     });
 
@@ -216,7 +216,7 @@ describe("migration parity", () => {
       expect(s3Mock).not.toHaveReceivedNthCommandOfTypeWith(
         3,
         PutObjectCommand,
-        { Bucket: "b", Key: "2" }
+        { Bucket: "b", Key: "2" },
       );
     });
   });
@@ -238,12 +238,12 @@ describe("migration parity", () => {
       const p1 = await client.send(new ListObjectsV2Command({ Bucket: "b" }));
       expect(p1.NextContinuationToken).toBe("t1");
       const p2 = await client.send(
-        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "t1" })
+        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "t1" }),
       );
       expect(p2.Contents).toEqual([{ Key: "c" }, { Key: "d" }]);
       expect(p2.NextContinuationToken).toBe("t2");
       const p3 = await client.send(
-        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "t2" })
+        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "t2" }),
       );
       expect(p3.Contents).toEqual([{ Key: "e" }]);
       expect(p3.NextContinuationToken).toBeUndefined();
@@ -257,7 +257,7 @@ describe("migration parity", () => {
       const p1 = await client.send(new ListObjectsV2Command({ Bucket: "b" }));
       expect(p1.NextContinuationToken).toBe("page-1");
       const p2 = await client.send(
-        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "page-1" })
+        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "page-1" }),
       );
       expect(p2.NextContinuationToken).toBe("page-2");
     });
@@ -276,7 +276,7 @@ describe("migration parity", () => {
       expect(() =>
         s3Mock
           .on(ListObjectsV2Command)
-          .resolvesPaginated(keys, { ...base, tokens: ["t1"] })
+          .resolvesPaginated(keys, { ...base, tokens: ["t1"] }),
       ).toThrow(TypeError);
     });
 
@@ -284,12 +284,12 @@ describe("migration parity", () => {
       expect(() =>
         s3Mock
           .on(ListObjectsV2Command)
-          .resolvesPaginated(keys, { ...base, tokens: ["t", "t"] })
+          .resolvesPaginated(keys, { ...base, tokens: ["t", "t"] }),
       ).toThrow("unique");
       expect(() =>
         s3Mock
           .on(ListObjectsV2Command)
-          .resolvesPaginated(keys, { ...base, tokenFor: () => "same" })
+          .resolvesPaginated(keys, { ...base, tokenFor: () => "same" }),
       ).toThrow("unique");
     });
 
@@ -297,13 +297,13 @@ describe("migration parity", () => {
       expect(() =>
         s3Mock
           .on(ListObjectsV2Command)
-          .resolvesPaginated(keys, { ...base, tokens: [undefined, "t2"] })
+          .resolvesPaginated(keys, { ...base, tokens: [undefined, "t2"] }),
       ).toThrow("undefined or null");
       expect(() =>
         s3Mock
           .on(ListObjectsV2Command)
           // eslint-disable-next-line unicorn/no-null -- testing null rejection
-          .resolvesPaginated(keys, { ...base, tokenFor: () => null })
+          .resolvesPaginated(keys, { ...base, tokenFor: () => null }),
       ).toThrow("undefined or null");
     });
 
@@ -314,7 +314,7 @@ describe("migration parity", () => {
 
       await client.send(new ListObjectsV2Command({ Bucket: "b" }));
       const p2 = await client.send(
-        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "wrong" })
+        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "wrong" }),
       );
       expect(p2.Contents).toEqual([{ Key: "c" }]);
     });
@@ -328,7 +328,7 @@ describe("migration parity", () => {
       const p1 = await client.send(new ListObjectsV2Command({ Bucket: "b" }));
       expect(p1.NextContinuationToken).toBe("t1");
       const p2 = await client.send(
-        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "t1" })
+        new ListObjectsV2Command({ Bucket: "b", ContinuationToken: "t1" }),
       );
       expect(p2.Contents).toEqual([{ Key: "c" }]);
       const p3 = await client.send(new ListObjectsV2Command({ Bucket: "b" }));

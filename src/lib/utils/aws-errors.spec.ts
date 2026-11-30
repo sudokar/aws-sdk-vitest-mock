@@ -64,7 +64,7 @@ describe("aws-errors", () => {
         expect(error.statusCode).toBe(404);
         expect(error.retryable).toBe(false);
         expect(error.message).toBe(
-          "The specified key does not exist. Key: test-key"
+          "The specified key does not exist. Key: test-key",
         );
       });
 
@@ -86,7 +86,7 @@ describe("aws-errors", () => {
         expect(error.statusCode).toBe(404);
         expect(error.retryable).toBe(false);
         expect(error.message).toBe(
-          "The specified bucket does not exist. Bucket: test-bucket"
+          "The specified bucket does not exist. Bucket: test-bucket",
         );
       });
 
@@ -176,7 +176,7 @@ describe("aws-errors", () => {
         expect(error.statusCode).toBe(500);
         expect(error.retryable).toBe(true);
         expect(error.message).toBe(
-          "We encountered an internal error. Please try again."
+          "We encountered an internal error. Please try again.",
         );
       });
     });

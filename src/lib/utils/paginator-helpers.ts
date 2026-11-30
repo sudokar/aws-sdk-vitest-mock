@@ -118,7 +118,7 @@ export interface PaginatedResponse<T = unknown> {
  */
 export const createPaginatedResponses = <T>(
   items: T[],
-  options: PaginatorOptions = {}
+  options: PaginatorOptions = {},
 ): PaginatedResponse<T>[] => {
   const {
     pageSize = 10,
@@ -135,7 +135,7 @@ export const createPaginatedResponses = <T>(
   const neededTokens = Math.ceil(items.length / pageSize) - 1;
   if (tokens && tokens.length < neededTokens) {
     throw new TypeError(
-      `tokens must have at least ${neededTokens} entries for ${items.length} items with pageSize ${pageSize}`
+      `tokens must have at least ${neededTokens} entries for ${items.length} items with pageSize ${pageSize}`,
     );
   }
 

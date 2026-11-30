@@ -122,7 +122,7 @@ export type CommandHandler<
   TClient extends AnyClient = AnyClient,
 > = (
   input: TInput,
-  clientInstance: TClient | undefined
+  clientInstance: TClient | undefined,
 ) => DeepPartial<TOutput> | Promise<DeepPartial<TOutput>>;
 
 interface MockEntry<
@@ -141,7 +141,7 @@ export interface MockOptions {
 
 function matchesPartial<T extends object>(
   input: T,
-  matcher: Partial<T>
+  matcher: Partial<T>,
 ): boolean {
   return Object.keys(matcher).every((key) => {
     const matcherValue = matcher[key as keyof T];
@@ -167,7 +167,7 @@ function matchesPartial<T extends object>(
         ) {
           return matchesPartial(
             inputItem as object,
-            matcherItem as Partial<object>
+            matcherItem as Partial<object>,
           );
         }
         return inputItem === matcherItem;
@@ -185,7 +185,7 @@ function matchesPartial<T extends object>(
       }
       return matchesPartial(
         inputValue as object,
-        matcherValue as Partial<object>
+        matcherValue as Partial<object>,
       );
     }
 
@@ -195,7 +195,7 @@ function matchesPartial<T extends object>(
 
 function matchesStrict<T extends object>(
   input: T,
-  matcher: Partial<T>
+  matcher: Partial<T>,
 ): boolean {
   if (input === (matcher as unknown as T)) return true;
   if (
@@ -313,7 +313,7 @@ export interface AwsClientStub<TClient extends AnyClient = AnyClient> {
   on: <TCtor extends AwsCommandConstructor>(
     command: TCtor,
     request?: Partial<CommandInputType<TCtor>>,
-    options?: MockOptions
+    options?: MockOptions,
   ) => AwsCommandStub<
     CommandInputType<TCtor>,
     CommandOutputType<TCtor>,
@@ -374,7 +374,7 @@ export interface AwsClientStub<TClient extends AnyClient = AnyClient> {
    * ```
    */
   commandCalls: <TCtor extends AwsCommandConstructor>(
-    command: TCtor
+    command: TCtor,
   ) => InstanceType<TCtor>[];
 
   /** @internal - For use by matchers only */
@@ -445,7 +445,7 @@ export interface AwsCommandStub<
    * ```
    */
   resolves: (
-    output: DeepPartial<TOutput>
+    output: DeepPartial<TOutput>,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -475,7 +475,7 @@ export interface AwsCommandStub<
    * ```
    */
   callsFake: (
-    fn: CommandHandler<TInput, TOutput, TClient>
+    fn: CommandHandler<TInput, TOutput, TClient>,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -492,7 +492,7 @@ export interface AwsCommandStub<
    * ```
    */
   resolvesOnce: (
-    output: DeepPartial<TOutput>
+    output: DeepPartial<TOutput>,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -509,7 +509,7 @@ export interface AwsCommandStub<
    * ```
    */
   rejectsOnce: (
-    error: Error | string
+    error: Error | string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -526,7 +526,7 @@ export interface AwsCommandStub<
    * ```
    */
   callsFakeOnce: (
-    fn: CommandHandler<TInput, TOutput, TClient>
+    fn: CommandHandler<TInput, TOutput, TClient>,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -541,7 +541,7 @@ export interface AwsCommandStub<
    * ```
    */
   resolvesStream: (
-    data: StreamInput
+    data: StreamInput,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -558,7 +558,7 @@ export interface AwsCommandStub<
    * ```
    */
   resolvesStreamOnce: (
-    data: StreamInput
+    data: StreamInput,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -575,7 +575,7 @@ export interface AwsCommandStub<
    */
   resolvesWithDelay: (
     output: DeepPartial<TOutput>,
-    delayMs: number
+    delayMs: number,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -592,7 +592,7 @@ export interface AwsCommandStub<
    */
   rejectsWithDelay: (
     error: Error | string,
-    delayMs: number
+    delayMs: number,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -607,7 +607,7 @@ export interface AwsCommandStub<
    * ```
    */
   rejectsWithNoSuchKey: (
-    key?: string
+    key?: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -622,7 +622,7 @@ export interface AwsCommandStub<
    * ```
    */
   rejectsWithNoSuchBucket: (
-    bucket?: string
+    bucket?: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -637,7 +637,7 @@ export interface AwsCommandStub<
    * ```
    */
   rejectsWithAccessDenied: (
-    resource?: string
+    resource?: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -652,7 +652,7 @@ export interface AwsCommandStub<
    * ```
    */
   rejectsWithResourceNotFound: (
-    resource?: string
+    resource?: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -708,22 +708,22 @@ export interface AwsCommandStub<
    * ```
    */
   rejectsWithNoSuchKeyOnce: (
-    key?: string
+    key?: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /** One-time variant of {@link AwsCommandStub.rejectsWithNoSuchBucket}. */
   rejectsWithNoSuchBucketOnce: (
-    bucket?: string
+    bucket?: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /** One-time variant of {@link AwsCommandStub.rejectsWithAccessDenied}. */
   rejectsWithAccessDeniedOnce: (
-    resource?: string
+    resource?: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /** One-time variant of {@link AwsCommandStub.rejectsWithResourceNotFound}. */
   rejectsWithResourceNotFoundOnce: (
-    resource?: string
+    resource?: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /** One-time variant of {@link AwsCommandStub.rejectsWithConditionalCheckFailed}. */
@@ -795,7 +795,7 @@ export interface AwsCommandStub<
    */
   resolvesPaginated: <T = unknown>(
     items: T[],
-    options?: PaginatorOptions
+    options?: PaginatorOptions,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -815,7 +815,7 @@ export interface AwsCommandStub<
    */
   resolvesPaginatedOnce: <T = unknown>(
     items: T[],
-    options?: PaginatorOptions
+    options?: PaginatorOptions,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 
   /**
@@ -830,7 +830,7 @@ export interface AwsCommandStub<
    * ```
    */
   resolvesFromFile: (
-    filePath: string
+    filePath: string,
   ) => AwsCommandStub<TInput, TOutput, TClient>;
 }
 
@@ -842,7 +842,7 @@ type MocksContainer = {
 function buildNoMatchError(
   commandName: string,
   mocks: MockEntry[],
-  input: object
+  input: object,
 ): Error {
   const matchers = mocks
     .map((mock, index) => {
@@ -861,7 +861,7 @@ function buildNoMatchError(
       `Found ${mocks.length} mock(s) but none matched the input.\n\n` +
       `Configured mocks:\n${matchers}\n\n` +
       `Received input:\n${receivedStr}\n\n` +
-      `Tip: Enable debug mode with enableDebug() for detailed matching information.`
+      `Tip: Enable debug mode with enableDebug() for detailed matching information.`,
   );
 }
 
@@ -870,7 +870,7 @@ function buildNoMockError(commandName: string, input: object): Error {
   return new Error(
     `No mock configured for command: ${commandName}.\n\n` +
       `Received input:\n${receivedStr}\n\n` +
-      `Did you forget to call mockClient.on(${commandName})?`
+      `Did you forget to call mockClient.on(${commandName})?`,
   );
 }
 
@@ -884,11 +884,11 @@ function findMatchingMock(mocks: MockEntry[], input: object): number {
 }
 
 function createMockImplementation(
-  container: MocksContainer
+  container: MocksContainer,
 ): (this: AnyClient, command: AwsSdkCommand) => Promise<MetadataBearer> {
   return async function (
     this: AnyClient,
-    command: AwsSdkCommand
+    command: AwsSdkCommand,
   ): Promise<MetadataBearer> {
     const getClient = (): AnyClient => this;
     const shouldLog = getEffectiveDebugState(container.debugLogger);
@@ -897,18 +897,18 @@ function createMockImplementation(
     if (shouldLog) {
       container.debugLogger.logDirect(
         `Received command: ${commandName}`,
-        command.input
+        command.input,
       );
     }
 
     const mocks = container.map.get(
-      command.constructor as AwsCommandConstructor
+      command.constructor as AwsCommandConstructor,
     );
 
     if (!mocks) {
       if (shouldLog) {
         container.debugLogger.logDirect(
-          `No mocks configured for ${commandName}`
+          `No mocks configured for ${commandName}`,
         );
       }
       throw buildNoMockError(commandName, command.input);
@@ -916,7 +916,7 @@ function createMockImplementation(
 
     if (shouldLog) {
       container.debugLogger.logDirect(
-        `Found ${mocks.length} mock(s) for ${commandName}`
+        `Found ${mocks.length} mock(s) for ${commandName}`,
       );
     }
 
@@ -926,7 +926,7 @@ function createMockImplementation(
       if (shouldLog) {
         container.debugLogger.logDirect(
           `No matching mock found for ${commandName}`,
-          command.input
+          command.input,
         );
       }
       throw buildNoMatchError(commandName, mocks, command.input);
@@ -939,7 +939,7 @@ function createMockImplementation(
 
     if (shouldLog) {
       container.debugLogger.logDirect(
-        `Using mock at index ${matchingIndex} for ${commandName}`
+        `Using mock at index ${matchingIndex} for ${commandName}`,
       );
     }
 
@@ -947,13 +947,13 @@ function createMockImplementation(
       mocks.splice(matchingIndex, 1);
       if (shouldLog) {
         container.debugLogger.logDirect(
-          `Removed one-time mock for ${commandName}`
+          `Removed one-time mock for ${commandName}`,
         );
       }
     }
 
     return Promise.resolve(
-      mock.handler(command.input, getClient())
+      mock.handler(command.input, getClient()),
     ) as Promise<MetadataBearer>;
   };
 }
@@ -961,7 +961,7 @@ function createMockImplementation(
 const createStubLifecycle = (
   mocksContainer: MocksContainer,
   sendSpy: MockInstance,
-  messages: { reset: string; restore: string }
+  messages: { reset: string; restore: string },
 ) => {
   return {
     reset(): void {
@@ -983,7 +983,7 @@ const createStubLifecycle = (
       return sendSpy.mock.calls.map((call) => call[0] as AwsSdkCommand);
     },
     commandCalls<TCtor extends AwsCommandConstructor>(
-      command: TCtor
+      command: TCtor,
     ): InstanceType<TCtor>[] {
       return sendSpy.mock.calls
         .map((call) => call[0])
@@ -1008,7 +1008,7 @@ function createCommandStub<
   container: MocksContainer,
   command: TCtor,
   matcher: Partial<CommandInputType<TCtor>> | undefined,
-  options: MockOptions = {}
+  options: MockOptions = {},
 ): AwsCommandStub<CommandInputType<TCtor>, CommandOutputType<TCtor>, TClient> {
   type TInput = CommandInputType<TCtor>;
   type TOutput = CommandOutputType<TCtor>;
@@ -1016,7 +1016,7 @@ function createCommandStub<
   const addEntry = (
     handler: CommandHandler<TInput, TOutput, TClient>,
     once: boolean,
-    handlerType: string
+    handlerType: string,
   ): void => {
     const entry: MockEntry<TInput, TOutput> = {
       matcher,
@@ -1040,20 +1040,20 @@ function createCommandStub<
       if (shouldLog) {
         container.debugLogger.logDirect(
           `Configured ${handlerType}Once for ${command.name}`,
-          matcher ? { matcher, strict: !!options.strict } : undefined
+          matcher ? { matcher, strict: !!options.strict } : undefined,
         );
       }
     } else {
       // Permanent handlers replace any existing permanent handler for same matcher
       const filteredMocks = existingMocks.filter(
-        (m) => m.once || JSON.stringify(m.matcher) !== JSON.stringify(matcher)
+        (m) => m.once || JSON.stringify(m.matcher) !== JSON.stringify(matcher),
       );
       filteredMocks.push(entry);
       container.map.set(command, filteredMocks);
       if (shouldLog) {
         container.debugLogger.logDirect(
           `Configured ${handlerType} for ${command.name}`,
-          matcher ? { matcher, strict: !!options.strict } : undefined
+          matcher ? { matcher, strict: !!options.strict } : undefined,
         );
       }
     }
@@ -1061,7 +1061,7 @@ function createCommandStub<
 
   const stub: AwsCommandStub<TInput, TOutput, TClient> = {
     resolves(
-      output: DeepPartial<TOutput>
+      output: DeepPartial<TOutput>,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(() => Promise.resolve(output), false, "resolves");
       return stub;
@@ -1073,24 +1073,24 @@ function createCommandStub<
           return Promise.reject(err);
         },
         false,
-        "rejects"
+        "rejects",
       );
       return stub;
     },
     callsFake(
-      fn: CommandHandler<TInput, TOutput, TClient>
+      fn: CommandHandler<TInput, TOutput, TClient>,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(fn, false, "callsFake");
       return stub;
     },
     resolvesOnce(
-      output: DeepPartial<TOutput>
+      output: DeepPartial<TOutput>,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(() => Promise.resolve(output), true, "resolves");
       return stub;
     },
     rejectsOnce(
-      error: Error | string
+      error: Error | string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => {
@@ -1098,18 +1098,18 @@ function createCommandStub<
           return Promise.reject(err);
         },
         true,
-        "rejects"
+        "rejects",
       );
       return stub;
     },
     callsFakeOnce(
-      fn: CommandHandler<TInput, TOutput, TClient>
+      fn: CommandHandler<TInput, TOutput, TClient>,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(fn, true, "callsFake");
       return stub;
     },
     resolvesStream(
-      data: StreamInput
+      data: StreamInput,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () =>
@@ -1117,12 +1117,12 @@ function createCommandStub<
             Body: createStream(data),
           } as unknown as DeepPartial<TOutput>),
         false,
-        "resolvesStream"
+        "resolvesStream",
       );
       return stub;
     },
     resolvesStreamOnce(
-      data: StreamInput
+      data: StreamInput,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () =>
@@ -1130,29 +1130,29 @@ function createCommandStub<
             Body: createStream(data),
           } as unknown as DeepPartial<TOutput>),
         true,
-        "resolvesStream"
+        "resolvesStream",
       );
       return stub;
     },
     resolvesWithDelay(
       output: DeepPartial<TOutput>,
-      delayMs: number
+      delayMs: number,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       const delayedResolve = (
-        resolve: (value: DeepPartial<TOutput>) => void
+        resolve: (value: DeepPartial<TOutput>) => void,
       ) => {
         setTimeout(() => resolve(output), delayMs);
       };
       addEntry(
         () => new Promise<DeepPartial<TOutput>>(delayedResolve),
         false,
-        "resolvesWithDelay"
+        "resolvesWithDelay",
       );
       return stub;
     },
     rejectsWithDelay(
       error: Error | string,
-      delayMs: number
+      delayMs: number,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       const err = typeof error === "string" ? new Error(error) : error;
       const delayedReject = (_: unknown, reject: (reason: Error) => void) => {
@@ -1162,42 +1162,42 @@ function createCommandStub<
       return stub;
     },
     rejectsWithNoSuchKey(
-      key?: string
+      key?: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => Promise.reject(createNoSuchKeyError(key)),
         false,
-        "rejectsWithNoSuchKey"
+        "rejectsWithNoSuchKey",
       );
       return stub;
     },
     rejectsWithNoSuchBucket(
-      bucket?: string
+      bucket?: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => Promise.reject(createNoSuchBucketError(bucket)),
         false,
-        "rejectsWithNoSuchBucket"
+        "rejectsWithNoSuchBucket",
       );
       return stub;
     },
     rejectsWithAccessDenied(
-      resource?: string
+      resource?: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => Promise.reject(createAccessDeniedError(resource)),
         false,
-        "rejectsWithAccessDenied"
+        "rejectsWithAccessDenied",
       );
       return stub;
     },
     rejectsWithResourceNotFound(
-      resource?: string
+      resource?: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => Promise.reject(createResourceNotFoundError(resource)),
         false,
-        "rejectsWithResourceNotFound"
+        "rejectsWithResourceNotFound",
       );
       return stub;
     },
@@ -1209,7 +1209,7 @@ function createCommandStub<
       addEntry(
         () => Promise.reject(createConditionalCheckFailedError()),
         false,
-        "rejectsWithConditionalCheckFailed"
+        "rejectsWithConditionalCheckFailed",
       );
       return stub;
     },
@@ -1217,7 +1217,7 @@ function createCommandStub<
       addEntry(
         () => Promise.reject(createThrottlingError()),
         false,
-        "rejectsWithThrottling"
+        "rejectsWithThrottling",
       );
       return stub;
     },
@@ -1225,47 +1225,47 @@ function createCommandStub<
       addEntry(
         () => Promise.reject(createInternalServerError()),
         false,
-        "rejectsWithInternalServerError"
+        "rejectsWithInternalServerError",
       );
       return stub;
     },
     rejectsWithNoSuchKeyOnce(
-      key?: string
+      key?: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => Promise.reject(createNoSuchKeyError(key)),
         true,
-        "rejectsWithNoSuchKey"
+        "rejectsWithNoSuchKey",
       );
       return stub;
     },
     rejectsWithNoSuchBucketOnce(
-      bucket?: string
+      bucket?: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => Promise.reject(createNoSuchBucketError(bucket)),
         true,
-        "rejectsWithNoSuchBucket"
+        "rejectsWithNoSuchBucket",
       );
       return stub;
     },
     rejectsWithAccessDeniedOnce(
-      resource?: string
+      resource?: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => Promise.reject(createAccessDeniedError(resource)),
         true,
-        "rejectsWithAccessDenied"
+        "rejectsWithAccessDenied",
       );
       return stub;
     },
     rejectsWithResourceNotFoundOnce(
-      resource?: string
+      resource?: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       addEntry(
         () => Promise.reject(createResourceNotFoundError(resource)),
         true,
-        "rejectsWithResourceNotFound"
+        "rejectsWithResourceNotFound",
       );
       return stub;
     },
@@ -1277,7 +1277,7 @@ function createCommandStub<
       addEntry(
         () => Promise.reject(createConditionalCheckFailedError()),
         true,
-        "rejectsWithConditionalCheckFailed"
+        "rejectsWithConditionalCheckFailed",
       );
       return stub;
     },
@@ -1285,7 +1285,7 @@ function createCommandStub<
       addEntry(
         () => Promise.reject(createThrottlingError()),
         true,
-        "rejectsWithThrottling"
+        "rejectsWithThrottling",
       );
       return stub;
     },
@@ -1297,20 +1297,20 @@ function createCommandStub<
       addEntry(
         () => Promise.reject(createInternalServerError()),
         true,
-        "rejectsWithInternalServerError"
+        "rejectsWithInternalServerError",
       );
       return stub;
     },
     resolvesPaginated<T = unknown>(
       items: T[],
-      paginatorOptions: PaginatorOptions = {}
+      paginatorOptions: PaginatorOptions = {},
     ): AwsCommandStub<TInput, TOutput, TClient> {
       const responses = createPaginatedResponses(items, paginatorOptions);
       let currentIndex = 0;
 
       container.debugLogger.log(
         `Configured resolvesPaginated for ${command.name}`,
-        { pageSize: paginatorOptions.pageSize, itemsCount: items.length }
+        { pageSize: paginatorOptions.pageSize, itemsCount: items.length },
       );
 
       addEntry(
@@ -1326,8 +1326,8 @@ function createCommandStub<
               (response) =>
                 (response as Record<string, unknown>)[tokenKey] !== undefined &&
                 JSON.stringify(
-                  (response as Record<string, unknown>)[tokenKey]
-                ) === JSON.stringify(inputToken)
+                  (response as Record<string, unknown>)[tokenKey],
+                ) === JSON.stringify(inputToken),
             );
             if (issuedIndex !== -1) {
               currentIndex = issuedIndex + 1;
@@ -1346,33 +1346,33 @@ function createCommandStub<
           return Promise.resolve(response as unknown as DeepPartial<TOutput>);
         },
         false,
-        "resolvesPaginated"
+        "resolvesPaginated",
       );
 
       return stub;
     },
     resolvesPaginatedOnce<T = unknown>(
       items: T[],
-      paginatorOptions: PaginatorOptions = {}
+      paginatorOptions: PaginatorOptions = {},
     ): AwsCommandStub<TInput, TOutput, TClient> {
       for (const response of createPaginatedResponses(
         items,
-        paginatorOptions
+        paginatorOptions,
       )) {
         addEntry(
           () => Promise.resolve(response as unknown as DeepPartial<TOutput>),
           true,
-          "resolvesPaginated"
+          "resolvesPaginated",
         );
       }
       return stub;
     },
     resolvesFromFile(
-      filePath: string
+      filePath: string,
     ): AwsCommandStub<TInput, TOutput, TClient> {
       container.debugLogger.log(
         `Configured resolvesFromFile for ${command.name}`,
-        { filePath }
+        { filePath },
       );
       addEntry(
         () => {
@@ -1380,7 +1380,7 @@ function createCommandStub<
           return Promise.resolve(data as DeepPartial<TOutput>);
         },
         false,
-        "resolvesFromFile"
+        "resolvesFromFile",
       );
 
       return stub;
@@ -1415,7 +1415,7 @@ function createCommandStub<
  * ```
  */
 export const mockClient = <TClient extends AnyClient>(
-  clientConstructor: ClientConstructor<TClient>
+  clientConstructor: ClientConstructor<TClient>,
 ): AwsClientStub<TClient> => {
   const mocksContainer: MocksContainer = {
     map: new WeakMap(),
@@ -1441,7 +1441,7 @@ export const mockClient = <TClient extends AnyClient>(
     on: <TCtor extends AwsCommandConstructor>(
       command: TCtor,
       request?: Partial<CommandInputType<TCtor>>,
-      options?: MockOptions
+      options?: MockOptions,
     ): AwsCommandStub<
       CommandInputType<TCtor>,
       CommandOutputType<TCtor>,
@@ -1451,7 +1451,7 @@ export const mockClient = <TClient extends AnyClient>(
         mocksContainer,
         command,
         request,
-        options
+        options,
       ),
     ...lifecycle,
   };
@@ -1484,7 +1484,7 @@ export const mockClient = <TClient extends AnyClient>(
  * ```
  */
 export const mockClientInstance = <TClient extends AnyClient>(
-  clientInstance: TClient
+  clientInstance: TClient,
 ): AwsClientStub<AnyClient> => {
   const mocksContainer: MocksContainer = {
     map: new WeakMap(),
@@ -1507,7 +1507,7 @@ export const mockClientInstance = <TClient extends AnyClient>(
     on: <TCtor extends AwsCommandConstructor>(
       command: TCtor,
       request?: Partial<CommandInputType<TCtor>>,
-      options?: MockOptions
+      options?: MockOptions,
     ): AwsCommandStub<
       CommandInputType<TCtor>,
       CommandOutputType<TCtor>,
@@ -1517,7 +1517,7 @@ export const mockClientInstance = <TClient extends AnyClient>(
         mocksContainer,
         command,
         request,
-        options
+        options,
       ),
     ...lifecycle,
   };
