@@ -31,6 +31,7 @@
     "lint:fix": "bun lint --fix src",
     "test": "vitest run",
     "build": "bun build.mjs",
+    "release": "np --no-publish --no-test --no-ci",
     "docs": "node --import ./tools/typedoc-ts6-shim.mjs ./node_modules/.bin/typedoc && touch docs/.nojekyll",
     "docs:watch": "node --import ./tools/typedoc-ts6-shim.mjs ./node_modules/.bin/typedoc --watch",
     "docs:serve": "bun run docs && bunx http-server docs -o"
@@ -46,6 +47,8 @@
     "@smithy/smithy-client": "^4.14.16",
     "@smithy/types": "4.20.0",
     "@types/node": "26.4.1",
+    "@typescript/typescript6": "^6.0.0",
+    "np": "^12.0.0",
     "@vitest/coverage-v8": "^5",
     "husky": "9.1.7",
     "lint-staged": "17.6.0",
