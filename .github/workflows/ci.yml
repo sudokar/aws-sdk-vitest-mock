@@ -11,8 +11,6 @@ jobs:
     strategy:
       matrix:
         vitest: [3, 4, 5]
-    env:
-      NX_CLOUD_ENABLED: "false"
     steps:
       - uses: actions/checkout@v4
         with:
