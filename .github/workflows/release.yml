@@ -44,10 +44,7 @@ jobs:
           echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" >> ~/.npmrc
       - name: Publish to npm
         if: steps.release_check.outputs.release_required == 'true'
-        run: |
-          # Discard uncommitted changes (np requires clean tree)
-          git checkout -- .
-          bun run np
+        run: bun run np
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
