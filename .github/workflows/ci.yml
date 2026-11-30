@@ -25,5 +25,5 @@ jobs:
       - name: Set Vitest version
         run: bun add -D vitest@^${{ matrix.vitest }} @vitest/coverage-v8@^${{ matrix.vitest }}
       - run: bun lint src
-      - run: vitest run
+      - run: npx vitest run
       - run: bun run build
