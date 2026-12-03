@@ -49,7 +49,7 @@
     "@nx/vite": "24.1.0",
     "@nx/vitest": "24.1.0",
     "@nx/workspace": "24.1.0",
-    "@smithy/core": "3.30.0",
+    "@smithy/core": "3.41.1",
     "@smithy/smithy-client": "^4.14.16",
     "@smithy/types": "4.20.0",
     "@swc-node/register": "1.12.1",
