@@ -16,6 +16,10 @@ export default defineConfig(() => ({
           src: "README.md",
           dest: ".",
         },
+        {
+          src: "package.json",
+          dest: ".",
+        },
       ],
       flattenExtensions: true,
     }),
