@@ -59,7 +59,7 @@
     "@typescript/typescript6": "^6.0.2",
     "@vitest/coverage-v8": "^5",
     "husky": "9.1.7",
-    "lint-staged": "17.6.0",
+    "lint-staged": "17.6.3",
     "nx": "24.1.0",
     "nx-oxlint": "^0.1.1",
     "oxlint": "^1.95.0",
