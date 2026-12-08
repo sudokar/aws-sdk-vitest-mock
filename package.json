@@ -62,7 +62,7 @@
     "lint-staged": "17.6.3",
     "nx": "24.1.0",
     "nx-oxlint": "^0.1.1",
-    "oxlint": "^1.95.0",
+    "oxlint": "^1.96.0",
     "prettier": "3.10.1",
     "typedoc": "0.28.20",
     "typescript": "7.0.2",
