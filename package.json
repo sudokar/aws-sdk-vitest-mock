@@ -46,7 +46,7 @@
     "@aws-sdk/lib-dynamodb": "3.1178.0",
     "@aws-sdk/types": "3.975.1",
     "@nx/js": "24.1.0",
-    "@nx/vite": "24.1.0",
+    "@nx/vite": "24.1.1",
     "@nx/vitest": "24.1.0",
     "@nx/workspace": "24.1.0",
     "@smithy/core": "3.41.1",
