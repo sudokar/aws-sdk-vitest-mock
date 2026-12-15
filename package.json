@@ -60,7 +60,7 @@
     "@vitest/coverage-v8": "^5",
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
-    "nx": "24.1.0",
+    "nx": "24.1.1",
     "nx-oxlint": "^0.1.1",
     "oxlint": "^1.97.0",
     "prettier": "3.10.1",
